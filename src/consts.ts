@@ -66,6 +66,16 @@ export const MY_LITTLE_CRM_OG_IMAGE = '/img/og-my-little-crm.png';
 // /products/my-little-crm/ (they follow my-little-crm-<version>-<platform>).
 export const MY_LITTLE_CRM_VERSION = 'v1.1.0';
 
+// Health Journal: free, offline medication and symptom journal (Android first,
+// iOS later). Source repo is public but proprietary-licensed, so the site does
+// not link it.
+export const HEALTH_JOURNAL_ICON = '/img/health-journal-icon.png';
+// Update by hand on release.
+export const HEALTH_JOURNAL_VERSION = 'v1.0.0';
+// Google Play listing. Empty until the listing is live; the Play badge only
+// renders when this is set. Then also set the product status to 'active'.
+export const HEALTH_JOURNAL_PLAY_URL = '';
+
 // Stripe-hosted purchase pages, one per edition (Community/Education are
 // free but still issue a licence through Stripe Checkout). These are
 // currently Stripe *test-mode* links (buy.stripe.com/test_...) — swap for
