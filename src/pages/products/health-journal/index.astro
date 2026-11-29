@@ -1,0 +1,266 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import GooglePlayBadge from '../../../components/GooglePlayBadge.astro';
+import { HEALTH_JOURNAL_ICON, HEALTH_JOURNAL_PLAY_URL, HEALTH_JOURNAL_VERSION } from '../../../consts';
+
+// Content here must be verifiable from the repasscloud/health-journal repo
+// (README, docs/android-play-submission.md, the privacy policy and terms).
+const onPlay = Boolean(HEALTH_JOURNAL_PLAY_URL);
+
+const features = [
+  { title: 'Medications and schedules', desc: 'Record scheduled and as-needed medications with their strength, form and timing. A scheduled dose stays unconfirmed until you mark it taken or skipped.' },
+  { title: 'Built-in medication catalogue', desc: 'Search a medication reference catalogue that ships with the app and works offline. Use a result as an editable starting point, or enter any medicine by hand.' },
+  { title: 'Symptoms on a body map', desc: 'Mark where it hurts on front and back body maps, and record the symptom alongside it. Edits keep their history.' },
+  { title: 'Measurements', desc: 'Log readings such as weight in the display units you choose.' },
+  { title: 'One timeline', desc: 'Review medications, symptoms and measurements together, filtered by type and date, and search your entries.' },
+  { title: 'Optional reminders', desc: 'Turn on reminders per medication schedule. They use Android notifications, which are best effort and can be delayed by battery or device settings.' },
+  { title: 'Reports for appointments', desc: 'Create a 30-day PDF report to share with a health professional, or export everything as CSV. You choose where each file goes.' },
+  { title: 'Encrypted backups', desc: 'Save a password-encrypted backup and restore it on a replacement phone. You need only the backup file and its password, not the old device.' },
+];
+
+const platforms = [
+  { name: 'Android', status: onPlay ? 'Google Play' : 'Coming soon', detail: onPlay ? 'Install and update through Google Play.' : 'Being prepared for release on Google Play.' },
+  { name: 'iOS', status: 'In development', detail: 'Shares the same code. Release follows security testing on physical iPhones.' },
+];
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Health Journal',
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Android',
+  softwareVersion: HEALTH_JOURNAL_VERSION.replace(/^v/, ''),
+  isAccessibleForFree: true,
+  description:
+    'Health Journal is a private, offline journal of your medications, symptoms and measurements, stored encrypted on your device. Free, with no account, ads or cloud sync.',
+  url: 'https://repasscloud.com/products/health-journal/',
+  image: new URL(HEALTH_JOURNAL_ICON, 'https://repasscloud.com').href,
+  ...(onPlay ? { downloadUrl: HEALTH_JOURNAL_PLAY_URL } : {}),
+  author: {
+    '@type': 'Organization',
+    name: 'RePass Cloud Pty Ltd',
+    url: 'https://repasscloud.com',
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Products', item: 'https://repasscloud.com/products/' },
+    { '@type': 'ListItem', position: 2, name: 'Health Journal', item: 'https://repasscloud.com/products/health-journal/' },
+  ],
+};
+---
+
+<Layout
+  title="Health Journal: A Private Medication and Symptom Journal"
+  exactTitle
+  description="Health Journal keeps a private, encrypted record of your medications, symptoms and measurements on your phone. Free, offline, no account, ads or cloud sync."
+  ogImageAlt="Health Journal: a private, offline medication and symptom journal."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <ol class="breadcrumb">
+        <li><a href="/products/">Products</a></li>
+        <li aria-current="page">Health Journal</li>
+      </ol>
+      <div class="hj-title">
+        <img src={HEALTH_JOURNAL_ICON} alt="" width="64" height="64" />
+        <h1>Health Journal</h1>
+      </div>
+      <p class="lead">
+        Keep a personal record of your medications, symptoms and measurements on your phone. Record what you
+        took or skipped, mark where it hurts on a body map, and review it all in one timeline. Your journal
+        is encrypted on your device and never sent to us.
+      </p>
+      <div class="actions">
+        {onPlay ? (
+          <GooglePlayBadge href={HEALTH_JOURNAL_PLAY_URL} productName="Health Journal" />
+        ) : (
+          <p class="hj-soon"><span class="tag">Coming soon</span> Android first, on Google Play. iOS to follow.</p>
+        )}
+      </div>
+      <dl class="facts">
+        <div><dt>First release</dt><dd>{HEALTH_JOURNAL_VERSION}</dd></div>
+        <div><dt>Platforms</dt><dd>Android, with iOS in development</dd></div>
+        <div><dt>Price</dt><dd>Free, no ads or subscriptions</dd></div>
+        <div><dt>Account</dt><dd>None needed; works offline</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split-wide">
+      <div>
+        <h2 style="margin-bottom:20px">Your own record, ready for the appointment</h2>
+        <p class="muted">
+          Doctors ask when a symptom started, how often you took something and whether it helped. Memory is a
+          poor record. Health Journal is a single-person journal you keep as you go, so you can answer from
+          your own dated entries, or hand over a report.
+        </p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Made for</h3>
+        <ul class="hj-checks">
+          <li>Keeping track of regular and as-needed medication</li>
+          <li>Noting pain and symptoms when they happen</li>
+          <li>Logging measurements over time</li>
+          <li>Bringing a dated summary to a GP or specialist</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head"><h2>Features</h2></div>
+      <dl class="caps three">
+        {features.map((item) => (
+          <div><dt>{item.title}</dt><dd>{item.desc}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section ink-band">
+    <div class="wrap split-wide">
+      <div>
+        <h2 style="margin-bottom:20px">A journal, not medical advice</h2>
+        <p>
+          Health Journal records and presents what you enter. It doesn’t diagnose or treat conditions,
+          recommend medication changes or monitor you for emergencies. Speak with a qualified health
+          professional for medical advice, and if you need urgent help, contact emergency services.
+        </p>
+      </div>
+      <div>
+        <ul class="hj-checks hj-on-ink">
+          <li><strong>A reminder isn’t a dose.</strong> The app records the status you enter. Use a separate, reliable method for time-critical doses.</li>
+          <li><strong>Check the catalogue.</strong> It’s a reference for recording product details. Compare them with your label or ask your pharmacist.</li>
+          <li><strong>Review before you share.</strong> Reports reflect what you entered, so check them before relying on them.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split-wide">
+      <div>
+        <h2 style="margin-bottom:20px">Private by design</h2>
+        <p class="muted">
+          Your journal is stored in an encrypted database in Android’s private app storage, with its key
+          protected by Android’s secure storage. Recording, the medication catalogue, reports and backups all
+          work offline.
+        </p>
+        <ul class="hj-checks">
+          <li>No account, sign-up or cloud sync</li>
+          <li>Your journal is never sent to RePass Cloud</li>
+          <li>No ads, no analytics, no tracking</li>
+          <li>Optional journal PIN and compatible biometrics</li>
+          <li>Hidden in the app switcher; screenshots and screen recording blocked</li>
+          <li>Android’s automatic cloud backup turned off for app data</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Worth knowing</h3>
+        <p class="muted">
+          PDF and CSV exports are readable by anyone who can open the file. Check where you save or send them;
+          a cloud folder or email provider holds its own copy.
+        </p>
+        <p class="muted">
+          Encrypted backups need the file and the password you chose for it. We can’t recover a forgotten
+          backup password, and we keep no copy of your journal. Keep the password and a backup somewhere you
+          can reach if your phone is lost.
+        </p>
+        <p class="muted">
+          The <a href="/legal/health-journal-privacy/">Health Journal privacy policy</a> sets this out in
+          full, and the <a href="/legal/health-journal-terms/">terms of service</a> cover your use of the app.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head"><h2>Platform support</h2><p>One Flutter codebase for Android and iOS.</p></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">Platform</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
+          <tbody>
+            {platforms.map((p) => (
+              <tr><th scope="row" style="color:var(--ink);font-size:1rem">{p.name}</th><td style="white-space:nowrap">{p.status}</td><td class="muted">{p.detail}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:24px">
+        Questions about the app? <a href="/contact/">Contact us</a>, and please leave journal records, backup
+        files, passwords and PINs out of your message.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hj-title {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .hj-title img {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+  }
+
+  .hj-soon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .hj-checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hj-checks li {
+    position: relative;
+    padding: 12px 0 12px 30px;
+    border-top: 1px solid var(--line);
+  }
+
+  .hj-checks li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 19px;
+    width: 12px;
+    height: 7px;
+    border-left: 2px solid var(--violet);
+    border-bottom: 2px solid var(--violet);
+    transform: rotate(-45deg);
+  }
+
+  .hj-on-ink li {
+    border-top-color: rgb(255 255 255 / 0.18);
+  }
+
+  .hj-on-ink li::before {
+    border-color: currentColor;
+  }
+
+  .hj-on-ink strong {
+    color: var(--on-ink);
+  }
+</style>

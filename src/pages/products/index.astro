@@ -20,7 +20,7 @@ const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
 
 <Layout
   title="Software Products We Build and Operate"
-  description="Software built and run by RePass Cloud: CurseDelete 2 for safe deletion, Cinturon360 for enterprise control, Aethon Jobs for hiring and My Little CRM."
+  description="Software from RePass Cloud: CurseDelete 2 for safe deletion, Cinturon360 for enterprise control, Aethon Jobs for hiring, My Little CRM and Health Journal."
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
@@ -49,6 +49,7 @@ const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
               <h2>
                 {p.destination === 'internal' ? <a href={p.href}>{p.name}</a> : p.name}
                 {p.version && <span class="tag">{p.version}</span>}
+                {p.status === 'preview' && <span class="tag tag-neutral">{p.statusLabel}</span>}
               </h2>
               <p class="product-tagline">{p.tagline}</p>
               <p class="muted">{p.description}</p>
