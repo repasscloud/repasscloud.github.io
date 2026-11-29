@@ -76,6 +76,8 @@ Cloud does not hold a copy of your device journal to retrieve or erase on
 your behalf. You can contact us about privacy or about information you sent
 to us directly.
 
+Step-by-step: [Delete your Health Journal data](/legal/health-journal-delete-data/).
+
 ## 7. Updates and related policies
 
 We will post changes to this policy on this page. This policy describes how
