@@ -14,6 +14,10 @@ import {
   MY_LITTLE_CRM_ICON,
   MY_LITTLE_CRM_PLAY_URL,
   MY_LITTLE_CRM_VERSION,
+  ORBIT_GUARD_APP_STORE_URL,
+  ORBIT_GUARD_ICON,
+  ORBIT_GUARD_PLAY_URL,
+  ORBIT_GUARD_VERSION,
 } from '../consts';
 
 export type ProductStatus = 'active' | 'preview';
@@ -155,6 +159,25 @@ export const products: Product[] = [
     iconImage: HEALTH_JOURNAL_ICON,
     version: HEALTH_JOURNAL_VERSION,
     tags: ['Flutter', 'Android', 'iOS (planned)', 'Offline', 'Encrypted'],
+    showOnHomepage: false,
+  },
+  {
+    slug: 'orbit-guard',
+    name: 'Orbit Guard',
+    tagline: 'A one-tap arcade game: guard your planet from an orbiting satellite.',
+    description:
+      'Orbit Guard is a free arcade game for phones and tablets. Your satellites orbit the planet and fire on their own; tap to reverse direction and meet each threat. Survive the waves, beat the mothership, and spend coins on upgrades. No account, ads or tracking.',
+    status: ORBIT_GUARD_PLAY_URL || ORBIT_GUARD_APP_STORE_URL ? 'active' : 'preview',
+    statusLabel: ORBIT_GUARD_PLAY_URL || ORBIT_GUARD_APP_STORE_URL ? 'Active product' : 'Coming soon · Android & iOS',
+    destination: 'internal',
+    href: '/products/orbit-guard/',
+    ...(ORBIT_GUARD_PLAY_URL ? { googlePlayUrl: ORBIT_GUARD_PLAY_URL } : {}),
+    monogram: 'OG',
+    colour: '#0e1430',
+    kind: 'Game',
+    iconImage: ORBIT_GUARD_ICON,
+    version: ORBIT_GUARD_VERSION,
+    tags: ['Flutter', 'Android', 'iOS', 'Offline', 'Game'],
     showOnHomepage: false,
   },
 ];
