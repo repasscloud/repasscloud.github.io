@@ -76,6 +76,16 @@ export const HEALTH_JOURNAL_VERSION = 'v1.0.0';
 // renders when this is set. Then also set the product status to 'active'.
 export const HEALTH_JOURNAL_PLAY_URL = '';
 
+// Orbit Guard: free one-tap arcade game (Android and iOS). Games share
+// /legal/games-privacy/ and /legal/games-terms/.
+export const ORBIT_GUARD_ICON = '/img/orbit-guard-icon.png';
+// Update by hand on release.
+export const ORBIT_GUARD_VERSION = 'v0.1.0';
+// Store listings. Empty until live; badges/links render only when set. Then
+// also set the product status to 'active'.
+export const ORBIT_GUARD_PLAY_URL = '';
+export const ORBIT_GUARD_APP_STORE_URL = '';
+
 // Stripe-hosted purchase pages, one per edition (Community/Education are
 // free but still issue a licence through Stripe Checkout). These are
 // currently Stripe *test-mode* links (buy.stripe.com/test_...) — swap for
