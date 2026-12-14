@@ -80,7 +80,7 @@ export const HEALTH_JOURNAL_PLAY_URL = '';
 // /legal/games-privacy/ and /legal/games-terms/.
 export const ORBIT_GUARD_ICON = '/img/orbit-guard-icon.png';
 // Update by hand on release.
-export const ORBIT_GUARD_VERSION = 'v0.1.0';
+export const ORBIT_GUARD_VERSION = 'v1.0.0';
 // Store listings. Empty until live; badges/links render only when set. Then
 // also set the product status to 'active'.
 export const ORBIT_GUARD_PLAY_URL = '';
