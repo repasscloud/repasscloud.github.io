@@ -81,10 +81,9 @@ export const HEALTH_JOURNAL_PLAY_URL = '';
 export const ORBIT_GUARD_ICON = '/img/orbit-guard-icon.png';
 // Update by hand on release.
 export const ORBIT_GUARD_VERSION = 'v1.0.0';
-// Store listings. Empty until live; badges/links render only when set. Then
-// also set the product status to 'active'.
-export const ORBIT_GUARD_PLAY_URL = '';
-export const ORBIT_GUARD_APP_STORE_URL = '';
+// Store listings. Each badge renders only when its URL is set.
+export const ORBIT_GUARD_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.repasscloud.orbitguard';
+export const ORBIT_GUARD_APP_STORE_URL = 'https://apps.apple.com/us/app/orbit-guard/id6847127948';
 
 // Stripe-hosted purchase pages, one per edition (Community/Education are
 // free but still issue a licence through Stripe Checkout). These are

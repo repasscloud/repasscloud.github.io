@@ -72,6 +72,7 @@ Prefer small, reviewable updates. Do not reintroduce a services-first/engagement
 - `/` (`src/pages/index.astro`): hero with the Book 1 cover and a real `cursdel` dry run → Software and Publishing panels → engineering capabilities → selected work → news. `Organization` + `WebSite` schema.
 - `/products/my-little-crm/` (+ `release-notes/`): My Little CRM, a free MIT-licensed Flutter app (`danijeljw-RPC/my-little-crm`); content verifiable from that repo. Download links are built from `MY_LITTLE_CRM_VERSION`, so update it on release. Not on the homepage.
 - `/products/health-journal/`: Health Journal, a free, offline, single-profile medication and symptom journal (Flutter, Android first, iOS later; repo `repasscloud/health-journal`, which is public but proprietary-licensed, so don't link the source). Content must be verifiable from that repo. Until `HEALTH_JOURNAL_PLAY_URL` in `consts.ts` is set, the page and `/products/` show "Coming soon"; setting it shows the Play badge and makes the product active. No release-notes page yet (its CHANGELOG has only "Unreleased"); add `changelogUrl`/`releaseNotesHref` once a version is tagged. Legal: `/legal/health-journal-privacy/` (the URL used in Play Console) and `/legal/health-journal-terms/`, copied from the app repo's `docs/health-journal-*.md`.
+- `/products/orbit-guard/`: Orbit Guard, a free arcade game (Flutter, iOS and Android; app repo `new-game/orbit_guard`). Content must be verifiable from that repo or the store listings. `ORBIT_GUARD_APP_STORE_URL` and `ORBIT_GUARD_PLAY_URL` in `consts.ts` drive the badges (`AppStoreBadge.astro`, `GooglePlayBadge.astro`) and status; update `ORBIT_GUARD_VERSION` on release. The hero loop (`public/img/orbit-guard/gameplay-loop.mp4`, silent, with poster) is cut from the app repo's `store/video/footage/late.mp4` at 98-108 s; it doesn't autoplay under reduced motion. Legal: `/legal/games-privacy/` and `/legal/games-terms/`.
 - `/products/`, `/products/cursedelete/` (+ `release-notes/`): product catalogue (`ItemList` schema) and the CurseDelete 2 page (content verifiable from the `repasscloud/cursedelete-2` repo only; `SoftwareApplication` + `BreadcrumbList` schema, no `Offer`/ratings). The CLI binary is `cursdel`.
 - `/publishing/` (`BookSeries` schema, `BookShelf` component: Book 1 face-out with its real cover, later books as spines in their `books.json` accent colours) and `/publishing/<slug>/` (`Book` schema with an edition per ISBN; Kindle store list; direct purchase via how-to-use-ai.com).
 - `/engineering/`: merged former `/services/*` and `/case-studies` pages.
@@ -153,7 +154,7 @@ Do not push directly to `main` unless explicitly instructed. Do not alter the au
 
 - Small, readable Astro components; constants and data arrays for repeated content.
 - Semantic HTML; preserve accessibility attributes and keyboard handling.
-- Avoid client-side JavaScript unless needed (current uses: mobile nav, cookie consent, contact form enhancement, 404 animation).
+- Avoid client-side JavaScript unless needed (current uses: mobile nav, cookie consent, contact form enhancement, 404 animation, Orbit Guard gameplay loop).
 - Two-space indentation. Don't reformat whole files for small edits.
 - In Astro templates, text followed by a line break and then `{expression}` or an inline element can lose its space; use `{' '}` at the end of the line.
 
