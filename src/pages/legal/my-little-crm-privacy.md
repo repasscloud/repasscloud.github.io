@@ -1,16 +1,16 @@
 ---
 layout: ../../layouts/ProsePageLayout.astro
 title: My Little CRM Privacy Policy
-description: "Privacy Policy for the My Little CRM mobile app: your CRM records stay on your device, with no account, tracking, analytics or cloud storage by RePass Cloud."
+description: "Privacy Policy for the My Little CRM app: your CRM records stay on your device, with no account, tracking, analytics or cloud storage by RePass Cloud."
 seoTitle: "My Little CRM Privacy Policy | RePass Cloud Pty Ltd"
 ---
 
 **Effective date:** 14 November 2026  
-**Last updated:** 14 November 2026
+**Last updated:** 17 December 2026
 
 ## 1. Introduction
 
-My Little CRM ("the App") is a mobile customer relationship management application developed and published by RePass Cloud Pty Ltd ("RePass Cloud", "we", "us" or "our"), an Australian company.
+My Little CRM ("the App") is a customer relationship management application for phones, tablets and computers, developed and published by RePass Cloud Pty Ltd ("RePass Cloud", "we", "us" or "our"), an Australian company.
 
 We respect your privacy and believe that your business information should remain under your control.
 
@@ -32,6 +32,7 @@ Depending on how you use the App, this information may include:
 - Contact names, telephone numbers and email addresses.
 - Business addresses and other contact details.
 - Notes, interactions and customer relationship records.
+- Files you choose to attach to an interaction, such as photos or documents.
 - Other information you voluntarily enter or import into the App.
 
 This information may contain personal information about you, your customers or other individuals.
@@ -98,6 +99,14 @@ When you choose a file using the App's file selection functionality:
 
 The App does not automatically scan your device for unrelated documents or files.
 
+### Attached files
+
+When you attach a file to an interaction:
+
+- The App keeps its own copy in its local database. The original file is not changed.
+- The file is not transmitted to RePass Cloud.
+- If you open an attached file, the App passes a temporary copy to the application your device uses for that type of file. That application handles it under its own privacy policy.
+
 ### File exports
 
 When you export information from My Little CRM:
@@ -109,7 +118,11 @@ When you export information from My Little CRM:
 
 If you choose to save an exported file to a cloud storage provider, email it, or share it with another application, that provider or application may process the information according to its own privacy policy.
 
-You are responsible for managing and protecting files that you export or share.
+### Backup files
+
+The App can save a backup of all your records, including attached files, to a location you choose. **Backup files are not encrypted**, so anyone who obtains one may be able to read it. Keep backup files somewhere you trust.
+
+You are responsible for managing and protecting files that you export, back up or share.
 
 ## 6. Internet Access and Third-Party Services
 
@@ -119,7 +132,15 @@ The App does not use internet connectivity to transmit CRM records, user activit
 
 The App does not integrate advertising networks, online tracking systems or remote CRM storage services.
 
-However, your device's operating system, application marketplace, backup provider or another application you choose to interact with may independently process information.
+### Reminders
+
+If you set a follow-up date, the App may ask for permission to show notifications. Reminders are scheduled on your device by its operating system. They are not sent through RePass Cloud or a push-notification service operated by us.
+
+A reminder may show the name and summary you entered, including on your lock screen. You can hide these details in the App's settings, or turn off notifications in your device's settings.
+
+### Other services
+
+Your device's operating system, application marketplace, backup provider or another application you choose to interact with may independently process information.
 
 These activities are controlled by the relevant third-party service and are subject to its own terms and privacy policies.
 
@@ -201,6 +222,8 @@ Any information processed by the marketplace does not mean that My Little CRM in
 
 ## 13. Contacting Us and Privacy Requests
 
+The App's "Contact support" option opens a new message in your device's own email application, addressed to us. The App does not add your records to the message, and nothing is sent unless you send it.
+
 If you contact RePass Cloud for assistance, feedback or a privacy-related enquiry, we may receive the information you voluntarily provide.
 
 This may include your name, email address, message content and any attachments you choose to submit.
@@ -246,7 +269,7 @@ We encourage users to review this policy periodically.
 
 ## 16. Relationship to the RePass Cloud Privacy Policy
 
-This Privacy Policy applies specifically to the My Little CRM mobile application.
+This Privacy Policy applies specifically to the My Little CRM application on every platform we publish it for.
 
 The broader RePass Cloud Privacy Policy governs our general corporate activities, websites, communications and other services.
 
