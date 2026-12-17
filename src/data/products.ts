@@ -45,6 +45,8 @@ export interface Product {
   demoUrl?: string;
   /** Google Play store listing; shown as the official Google Play badge. */
   googlePlayUrl?: string;
+  /** App Store listing; shown as the official App Store badge. */
+  appStoreUrl?: string;
   /** Two-letter monogram shown in a tile when iconImage isn't set. */
   monogram: string;
   /** Tile colour for the monogram. */
@@ -172,6 +174,7 @@ export const products: Product[] = [
     destination: 'internal',
     href: '/products/orbit-guard/',
     ...(ORBIT_GUARD_PLAY_URL ? { googlePlayUrl: ORBIT_GUARD_PLAY_URL } : {}),
+    ...(ORBIT_GUARD_APP_STORE_URL ? { appStoreUrl: ORBIT_GUARD_APP_STORE_URL } : {}),
     monogram: 'OG',
     colour: '#0e1430',
     kind: 'Game',

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import AppStoreBadge from '../../../components/AppStoreBadge.astro';
 import GooglePlayBadge from '../../../components/GooglePlayBadge.astro';
 import {
   ORBIT_GUARD_APP_STORE_URL,
@@ -12,6 +13,8 @@ import {
 // README, store/listing.md and the games privacy policy and terms.
 const onPlay = Boolean(ORBIT_GUARD_PLAY_URL);
 const onAppStore = Boolean(ORBIT_GUARD_APP_STORE_URL);
+
+const storeUrls = [ORBIT_GUARD_APP_STORE_URL, ORBIT_GUARD_PLAY_URL].filter(Boolean);
 
 const shots = [
   { src: '/img/orbit-guard/menu.webp', alt: 'Orbit Guard main menu: the planet with two satellites in orbit, and Play, Upgrades and Skins buttons.' },
@@ -33,7 +36,7 @@ const features = [
 
 const platforms = [
   { name: 'Android', status: onPlay ? 'Google Play' : 'Coming soon', detail: onPlay ? 'Install and update through Google Play.' : 'Being prepared for release on Google Play.' },
-  { name: 'iOS and iPadOS', status: onAppStore ? 'App Store' : 'Coming soon', detail: onAppStore ? 'Install and update through the App Store.' : 'Being prepared for release on the App Store.' },
+  { name: 'iOS and iPadOS', status: onAppStore ? 'App Store' : 'Coming soon', detail: onAppStore ? 'Install and update through the App Store. Needs iOS or iPadOS 15.0 or later.' : 'Being prepared for release on the App Store.' },
 ];
 
 const softwareSchema = {
@@ -50,7 +53,7 @@ const softwareSchema = {
   url: 'https://repasscloud.com/products/orbit-guard/',
   image: new URL(ORBIT_GUARD_ICON, 'https://repasscloud.com').href,
   screenshot: shots.map((s) => new URL(s.src, 'https://repasscloud.com').href),
-  ...(onPlay ? { downloadUrl: ORBIT_GUARD_PLAY_URL } : {}),
+  ...(storeUrls.length ? { downloadUrl: storeUrls } : {}),
   author: {
     '@type': 'Organization',
     name: 'RePass Cloud Pty Ltd',
@@ -81,33 +84,54 @@ const breadcrumbSchema = {
   </Fragment>
 
   <section class="page-hero">
-    <div class="wrap-narrow">
-      <ol class="breadcrumb">
-        <li><a href="/products/">Products</a></li>
-        <li aria-current="page">Orbit Guard</li>
-      </ol>
-      <div class="og-title">
-        <img src={ORBIT_GUARD_ICON} alt="" width="64" height="64" />
-        <h1>Orbit Guard</h1>
+    <div class="wrap og-hero-grid">
+      <div>
+        <ol class="breadcrumb">
+          <li><a href="/products/">Products</a></li>
+          <li aria-current="page">Orbit Guard</li>
+        </ol>
+        <div class="og-title">
+          <img src={ORBIT_GUARD_ICON} alt="" width="64" height="64" />
+          <h1>Orbit Guard</h1>
+        </div>
+        <p class="lead">
+          Protect the planet with one tap. Your satellites orbit and fire on their own; tap anywhere to reverse
+          direction and meet each threat before it lands. Survive the waves, take down the mothership and upgrade
+          your defences between runs.
+        </p>
+        <div class="actions">
+          {onAppStore && <AppStoreBadge href={ORBIT_GUARD_APP_STORE_URL} productName="Orbit Guard" />}
+          {onPlay && <GooglePlayBadge href={ORBIT_GUARD_PLAY_URL} productName="Orbit Guard" />}
+          {!onPlay && !onAppStore && (
+            <p class="og-soon"><span class="tag">Coming soon</span> Free on Google Play and the App Store.</p>
+          )}
+        </div>
+        <dl class="facts">
+          <div><dt>Version</dt><dd>{ORBIT_GUARD_VERSION}</dd></div>
+          <div><dt>Platforms</dt><dd>iOS and Android</dd></div>
+          <div><dt>Price</dt><dd>Free, no ads or in-app purchases</dd></div>
+          <div><dt>Account</dt><dd>None needed; plays offline</dd></div>
+        </dl>
       </div>
-      <p class="lead">
-        Protect the planet with one tap. Your satellites orbit and fire on their own; tap anywhere to reverse
-        direction and meet each threat before it lands. Survive the waves, take down the mothership and upgrade
-        your defences between runs.
-      </p>
-      <div class="actions">
-        {onPlay && <GooglePlayBadge href={ORBIT_GUARD_PLAY_URL} productName="Orbit Guard" />}
-        {onAppStore && <a class="btn btn-primary" href={ORBIT_GUARD_APP_STORE_URL}>Download on the App Store</a>}
-        {!onPlay && !onAppStore && (
-          <p class="og-soon"><span class="tag">Coming soon</span> Free on Google Play and the App Store.</p>
-        )}
-      </div>
-      <dl class="facts">
-        <div><dt>First release</dt><dd>{ORBIT_GUARD_VERSION}</dd></div>
-        <div><dt>Platforms</dt><dd>iOS and Android</dd></div>
-        <div><dt>Price</dt><dd>Free, no ads or in-app purchases</dd></div>
-        <div><dt>Account</dt><dd>None needed; plays offline</dd></div>
-      </dl>
+      <figure class="og-phone">
+        <video
+          id="og-gameplay"
+          poster="/img/orbit-guard/gameplay-loop-poster.webp"
+          width="640"
+          height="1138"
+          preload="none"
+          muted
+          loop
+          playsinline
+          aria-label="Orbit Guard gameplay: three satellites orbit the planet and fire at the mothership and its saucers. No sound."
+        >
+          <source src="/img/orbit-guard/gameplay-loop.mp4" type="video/mp4" />
+        </video>
+        <button class="og-toggle" id="og-toggle" type="button" aria-label="Play gameplay video" data-playing="false" hidden>
+          <svg class="icon-play" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 3.5v13l11-6.5z" /></svg>
+          <svg class="icon-pause" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5 3.5h3.5v13H5zM11.5 3.5H15v13h-3.5z" /></svg>
+        </button>
+      </figure>
     </div>
   </section>
 
@@ -180,7 +204,94 @@ const breadcrumbSchema = {
   </section>
 </Layout>
 
+<script>
+  // The poster shows until this runs. Plays by itself unless the visitor
+  // prefers reduced motion; the button works either way.
+  const video = document.querySelector<HTMLVideoElement>('#og-gameplay');
+  const toggle = document.querySelector<HTMLButtonElement>('#og-toggle');
+
+  if (video && toggle) {
+    const sync = () => {
+      toggle.dataset.playing = String(!video.paused);
+      toggle.setAttribute('aria-label', video.paused ? 'Play gameplay video' : 'Pause gameplay video');
+    };
+    // Browsers can refuse playback (e.g. low power mode); the poster and button stay.
+    const play = () => video.play().catch(sync);
+
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    toggle.addEventListener('click', () => (video.paused ? play() : video.pause()));
+    toggle.hidden = false;
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+  }
+</script>
+
 <style>
+  .og-hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .og-phone {
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 320px;
+    margin: 0;
+    padding: 10px;
+    border-radius: 34px;
+    background: var(--ink);
+    box-shadow: 0 24px 60px -24px rgb(24 20 31 / 0.45);
+  }
+
+  .og-phone video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 26px;
+    background: #0e1430;
+  }
+
+  .og-toggle {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: 50%;
+    background: rgb(24 20 31 / 0.8);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .og-toggle:focus-visible {
+    outline-color: #fff;
+  }
+
+  .og-toggle[hidden],
+  .og-toggle[data-playing='true'] .icon-play,
+  .og-toggle[data-playing='false'] .icon-pause {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .og-hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .og-phone {
+      max-width: 260px;
+    }
+  }
+
   .og-title {
     display: flex;
     align-items: center;

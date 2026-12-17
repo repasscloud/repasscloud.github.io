@@ -1,0 +1,40 @@
+---
+// Official "Download on the App Store" badge (served locally from public/), per
+// Apple's marketing guidelines: unmodified artwork. Unlike the Google Play
+// badge, the file has no built-in clear space, so `height` is the visible height.
+interface Props {
+  href: string;
+  /** Used in the accessible name, e.g. "Download Orbit Guard on the App Store". */
+  productName: string;
+  /** Rendered badge height in px. The default matches GooglePlayBadge's visible height. */
+  height?: number;
+}
+
+const { href, productName, height = 44 } = Astro.props;
+const width = Math.round((119.66407 / 40) * height);
+---
+
+<a class="app-store-badge" href={href} target="_blank" rel="noopener">
+  <img
+    src="/images/badges/app-store-badge-en.svg"
+    alt={`Download ${productName} on the App Store`}
+    width={width}
+    height={height}
+    loading="lazy"
+    decoding="async"
+  />
+</a>
+
+<style>
+  .app-store-badge {
+    display: inline-block;
+    align-self: flex-start;
+    line-height: 0;
+    border-radius: 8px;
+  }
+
+  .app-store-badge img {
+    display: block;
+    max-width: none;
+  }
+</style>
