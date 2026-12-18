@@ -4,10 +4,18 @@ import AppStoreBadge from '../../../components/AppStoreBadge.astro';
 import GooglePlayBadge from '../../../components/GooglePlayBadge.astro';
 import {
   ORBIT_GUARD_APP_STORE_URL,
+  ORBIT_GUARD_CHANGELOG_URL,
   ORBIT_GUARD_ICON,
   ORBIT_GUARD_PLAY_URL,
   ORBIT_GUARD_VERSION,
 } from '../../../consts';
+import { formatReleaseDate, getReleaseEntry } from '../../../lib/changelog';
+
+// Only the current version's notes, read from the game's CHANGELOG.md at
+// build time. Left out if the fetch fails or the version has no section.
+const release = await getReleaseEntry(ORBIT_GUARD_CHANGELOG_URL, ORBIT_GUARD_VERSION, {
+  linkBase: 'https://github.com/repasscloud/mobile-games/blob/main/orbit_guard/',
+});
 
 // Content here must match the Orbit Guard app (orbit_guard/ in the games repo):
 // README, store/listing.md and the games privacy policy and terms.
@@ -183,6 +191,18 @@ const breadcrumbSchema = {
       </div>
     </div>
   </section>
+
+  {release && (
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>What’s new in v{release.version}</h2>
+          {release.date && <p><time datetime={release.date}>Released {formatReleaseDate(release.date)}</time></p>}
+        </div>
+        <div class="prose" set:html={release.html} />
+      </div>
+    </section>
+  )}
 
   <section class="section band">
     <div class="wrap">
