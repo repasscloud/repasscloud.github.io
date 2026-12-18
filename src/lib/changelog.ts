@@ -164,6 +164,23 @@ export async function getChangelog(url: string, options: ChangelogOptions = {}):
   return entries;
 }
 
+/**
+ * One version's entry: the body under its `## [x.y.z]` heading, up to the
+ * next `##` heading. `version` may carry a leading "v". Returns undefined
+ * (with a build warning) when the fetch fails or no heading matches.
+ */
+export async function getReleaseEntry(
+  url: string,
+  version: string,
+  options: ChangelogOptions = {},
+): Promise<ReleaseEntry | undefined> {
+  const wanted = version.trim().replace(/^v/i, '').toLowerCase();
+  const entries = await getChangelog(url, { ...options, includeUnreleased: false });
+  const entry = entries.find((e) => e.version.replace(/^v/i, '').toLowerCase() === wanted);
+  if (!entry) console.warn(`[changelog] No "## [${wanted}]" section found in ${url}`);
+  return entry;
+}
+
 /** "2026-11-16" → "16 November 2026" (Australian order, no timezone drift). */
 export function formatReleaseDate(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number);

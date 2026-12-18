@@ -81,6 +81,9 @@ export const HEALTH_JOURNAL_PLAY_URL = '';
 export const ORBIT_GUARD_ICON = '/img/orbit-guard-icon.png';
 // Update by hand on release.
 export const ORBIT_GUARD_VERSION = 'v1.0.0';
+// The product page shows only the ORBIT_GUARD_VERSION section of this file.
+export const ORBIT_GUARD_CHANGELOG_URL =
+  'https://raw.githubusercontent.com/repasscloud/mobile-games/refs/heads/main/orbit_guard/CHANGELOG.md';
 // Store listings. Each badge renders only when its URL is set.
 export const ORBIT_GUARD_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.repasscloud.orbitguard';
 export const ORBIT_GUARD_APP_STORE_URL = 'https://apps.apple.com/us/app/orbit-guard/id6847127948';
