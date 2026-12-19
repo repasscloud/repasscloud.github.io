@@ -5,6 +5,10 @@ import {
   CURSEDELETE_GITHUB_URL,
   CURSEDELETE_ICON,
   CURSEDELETE_VERSION,
+  FRK_CHANGELOG_URL,
+  FRK_GITHUB_URL,
+  FRK_ICON,
+  FRK_VERSION,
   HEALTH_JOURNAL_ICON,
   HEALTH_JOURNAL_PLAY_URL,
   HEALTH_JOURNAL_VERSION,
@@ -67,6 +71,27 @@ export interface Product {
 }
 
 export const products: Product[] = [
+  {
+    slug: 'frk',
+    name: 'frk',
+    tagline: 'One release process for every Flutter app: checked, signed and verified builds, run from your own machine.',
+    description:
+      'frk (Flutter Release Kit) is a free, open-source command-line tool that builds, deploys and releases Flutter apps the same way in every app. It checks the version, opens the signing key, runs your tests, verifies every Android build and writes a release record, all offline. Release support for iOS, macOS and Windows, and publishing to the stores, are in progress.',
+    status: 'active',
+    statusLabel: 'Active product · open source',
+    destination: 'internal',
+    href: '/products/frk/',
+    githubUrl: FRK_GITHUB_URL,
+    monogram: 'FR',
+    colour: '#090c30',
+    kind: 'Command-line tool',
+    iconImage: FRK_ICON,
+    version: FRK_VERSION,
+    changelogUrl: FRK_CHANGELOG_URL,
+    releaseNotesHref: '/products/frk/release-notes/',
+    tags: ['Dart', 'Flutter', 'CLI', 'macOS', 'Windows', 'Linux'],
+    showOnHomepage: true,
+  },
   {
     slug: 'my-little-crm',
     name: 'My Little CRM',

@@ -1,0 +1,14 @@
+---
+import ReleaseNotesLayout from '../../../../layouts/ReleaseNotesLayout.astro';
+import { FRK_OG_IMAGE } from '../../../../consts';
+import { products } from '../../../../data/products';
+
+const product = products.find((p) => p.slug === 'frk')!;
+---
+
+<ReleaseNotesLayout
+  product={product}
+  title="frk Release Notes: Every Version of Flutter Release Kit"
+  description="Release notes for frk (Flutter Release Kit), the open-source release CLI for Flutter apps: what was added, changed and fixed in each version."
+  ogImagePath={FRK_OG_IMAGE}
+/>

@@ -36,7 +36,7 @@ Prefer small, reviewable updates. Do not reintroduce a services-first/engagement
 - `public/brand/*.svg` are the source logo files: mark (`repasscloud-mark.svg`, plus black/white), horizontal lockup (`repasscloud-logo.svg`, `-white`), wordmark. The wordmark is outlined to paths.
 - `node script/generate-brand-assets.mjs` (`npm run brand`) renders PNGs into `public/brand/png/` (mark up to 4096 px, lockup up to 4800 px) and the favicon set (`favicon.ico`, `favicon.svg`, `favicon-16/32`, `apple-touch-icon.png`, `android-chrome-*`).
 - `script/generate-brand-svgs.mjs` rebuilds the SVGs themselves (needs `npm i --no-save opentype.js@1.3.4`); only needed if the mark geometry changes. Fonts for scripts are vendored in `script/fonts/` (SIL OFL).
-- `node script/generate-og-images.mjs` (also needs opentype.js) renders `public/img/og-default.png`, `og-cursedelete.png`, `og-engineering.png` and `og-publishing.png` (which composites the Book 1 cover).
+- `node script/generate-og-images.mjs` (also needs opentype.js) renders `public/img/og-default.png`, `og-cursedelete.png`, `og-engineering.png`, `og-frk.png` (plus the square `frk-icon.png`) and `og-publishing.png` (which composites the Book 1 cover).
 - Social headers (both need opentype.js): `script/generate-x-header.mjs` renders `public/brand/png/repasscloud-x-header-1500x500.png`; `script/generate-linkedin-banner.mjs` renders `repasscloud-linkedin-company-1128x191.png` (tagline on both company headers: "Software and books, made in Australia.") and the owner's personal profile banner, `docs/marketing/assets/linkedin-personal-banner-1584x396.png`. The personal banner is deliberately neutral (book and How-To-Use-AI.com only, no RePass Cloud name, products or spectrum) because the owner is publicly employed elsewhere; keep it that way and keep it out of `public/`.
 - `script/generate-play-assets.mjs` (needs opentype.js) renders the Google Play Console developer icon (`repasscloud-google-play-icon-512.png`) and header (`repasscloud-google-play-header-4096x2304.png`) into `public/brand/png/`: opaque 24-bit PNGs under 1 MB.
 - `/brand/` is the public press page with downloads.
@@ -64,12 +64,13 @@ Prefer small, reviewable updates. Do not reintroduce a services-first/engagement
 
 ### Navigation and footer
 
-- `src/components/Header.astro`: Products, Publishing, Engineering, News, Company (`/about/`), Careers, Contact. Careers is always in the nav (hiring is a credibility signal) and shows a magenta count badge when `getOpenJobs()` returns roles; the footer link does the same in words. Active state uses `currentPath.startsWith(href)` on trailing-slash paths. Mobile menu uses `hidden` + `aria-expanded`, closes on Escape (returns focus to the toggle), outside click, link click and resize to desktop.
+- `src/components/Header.astro`: a search icon link (`/search/`) next to the menu; Products, Publishing, Engineering, News, Company (`/about/`), Careers, Contact. Careers is always in the nav (hiring is a credibility signal) and shows a magenta count badge when `getOpenJobs()` returns roles; the footer link does the same in words. Active state uses `currentPath.startsWith(href)` on trailing-slash paths. Mobile menu uses `hidden` + `aria-expanded`, closes on Escape (returns focus to the toggle), outside click, link click and resize to desktop.
 - `src/components/Footer.astro`: brand column with the Stripe Climate member link (`STRIPE_CLIMATE_URL`, official icon at `public/images/stripe-climate.svg`; 1% of revenue, as stated on that page); columns Publishing (from `books.ts`), Company (includes Products and Archive links), Elsewhere; no per-product links; legal row with ABN, policy links and the CCPA "Your privacy choices" button (must stay on every page). No CTA banners.
 
 ### Pages
 
 - `/` (`src/pages/index.astro`): hero with the Book 1 cover and a real `cursdel` dry run → Software and Publishing panels → engineering capabilities → selected work → news. `Organization` + `WebSite` schema.
+- `/products/frk/` (+ `release-notes/`): frk (Flutter Release Kit), a free MIT-licensed release CLI for Flutter apps (repo `repasscloud/flutter-release-kit`, package `flutter_release_kit` on pub.dev). Content must be verifiable from that repo's `main` and the published version; iOS/macOS/Windows releases and `frk publish` are described as in progress until they ship, and copy doesn't compare frk with other tools. Update `FRK_VERSION` on release. Logos in `public/img/frk/` come from the repo's `assets/branding/`; `og-frk.png` and `frk-icon.png` are rendered by `script/generate-og-images.mjs`. Launch article: `src/content/posts/introducing-frk.md`; `/engineering/#release-engineering` links both. On the homepage.
 - `/products/my-little-crm/` (+ `release-notes/`): My Little CRM, a free MIT-licensed Flutter app (`danijeljw-RPC/my-little-crm`); content verifiable from that repo. Download links are built from `MY_LITTLE_CRM_VERSION`, so update it on release. Not on the homepage.
 - `/products/health-journal/`: Health Journal, a free, offline, single-profile medication and symptom journal (Flutter, Android first, iOS later; repo `repasscloud/health-journal`, which is public but proprietary-licensed, so don't link the source). Content must be verifiable from that repo. Until `HEALTH_JOURNAL_PLAY_URL` in `consts.ts` is set, the page and `/products/` show "Coming soon"; setting it shows the Play badge and makes the product active. No release-notes page yet (its CHANGELOG has only "Unreleased"); add `changelogUrl`/`releaseNotesHref` once a version is tagged. Legal: `/legal/health-journal-privacy/` (the URL used in Play Console) and `/legal/health-journal-terms/`, copied from the app repo's `docs/health-journal-*.md`.
 - `/products/orbit-guard/`: Orbit Guard, a free arcade game (Flutter, iOS and Android; app repo `new-game/orbit_guard`). Content must be verifiable from that repo or the store listings. `ORBIT_GUARD_APP_STORE_URL` and `ORBIT_GUARD_PLAY_URL` in `consts.ts` drive the badges (`AppStoreBadge.astro`, `GooglePlayBadge.astro`) and status; update `ORBIT_GUARD_VERSION` on release. The hero loop (`public/img/orbit-guard/gameplay-loop.mp4`, silent, with poster) is cut from the app repo's `store/video/footage/late.mp4` at 98-108 s; it doesn't autoplay under reduced motion. Legal: `/legal/games-privacy/` and `/legal/games-terms/`.
@@ -78,8 +79,15 @@ Prefer small, reviewable updates. Do not reintroduce a services-first/engagement
 - `/engineering/`: merged former `/services/*` and `/case-studies` pages.
 - `/careers/`: see "Careers".
 - `/contact/`: see "Contact form".
+- `/search/`: site search (see "Site search").
 - `/about/`, `/news/`, `/news/<slug>/`, `/archive/`, `/legal/`, `/brand/`, `404` (the animated space 404 was deliberately restored; keep it).
 - Content collection `posts` (`src/content/posts/`) renders under `/news/<slug>/`; the collection name stays `posts` internally. `src/pages/rss.xml.js` builds the feed.
+
+## Site search
+
+- Pagefind (a dependency) indexes `dist/` after the Astro build: `npm run build` is `astro build && pagefind --site dist`, so the Cloudflare build command must be `npm run build`. The index is static under `/pagefind/`; no third-party service and no cookies.
+- Only pages whose `<main>` has `data-pagefind-body` are indexed. `Layout.astro` sets it unless the page passes `noIndex` or `searchable={false}` (the search page itself).
+- `/search/` (`src/pages/search.astro`) uses the Pagefind JS API with its own markup; `?q=` runs a search. The header has a search icon link, and `/` opens search from any page (focuses the field on `/search/`).
 
 ## Careers (dynamic job ads)
 
@@ -154,7 +162,7 @@ Do not push directly to `main` unless explicitly instructed. Do not alter the au
 
 - Small, readable Astro components; constants and data arrays for repeated content.
 - Semantic HTML; preserve accessibility attributes and keyboard handling.
-- Avoid client-side JavaScript unless needed (current uses: mobile nav, cookie consent, contact form enhancement, 404 animation, Orbit Guard gameplay loop).
+- Avoid client-side JavaScript unless needed (current uses: mobile nav and the `/` search shortcut, cookie consent, contact form enhancement, site search, 404 animation, Orbit Guard gameplay loop).
 - Two-space indentation. Don't reformat whole files for small edits.
 - In Astro templates, text followed by a line break and then `{expression}` or an inline element can lose its space; use `{' '}` at the end of the line.
 
