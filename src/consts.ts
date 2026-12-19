@@ -49,7 +49,21 @@ export const CURSEDELETE_CHANGELOG_URL =
 // single place the product page's displayed version comes from.
 export const CURSEDELETE_VERSION = 'v2.0.0';
 
-export const MY_LITTLE_CRM_GITHUB_URL = 'https://github.com/danijeljw-RPC/my-little-crm';
+// frk (Flutter Release Kit): free, MIT-licensed release CLI for Flutter apps,
+// published on pub.dev as flutter_release_kit. Logos in public/img/frk/ come
+// from the repo's assets/branding/; og-frk.png and frk-icon.png are rendered
+// by script/generate-og-images.mjs.
+export const FRK_GITHUB_URL = 'https://github.com/repasscloud/flutter-release-kit';
+export const FRK_PUBDEV_URL = 'https://pub.dev/packages/flutter_release_kit';
+export const FRK_DOCS_URL = `${FRK_GITHUB_URL}/blob/main/doc/RELEASING.md`;
+export const FRK_CHANGELOG_URL =
+  'https://raw.githubusercontent.com/repasscloud/flutter-release-kit/refs/heads/main/CHANGELOG.md';
+export const FRK_ICON = '/img/frk-icon.png';
+export const FRK_OG_IMAGE = '/img/og-frk.png';
+// Update by hand when a new version is published to pub.dev.
+export const FRK_VERSION = 'v0.2.0';
+
+export const MY_LITTLE_CRM_GITHUB_URL ='https://github.com/danijeljw-RPC/my-little-crm';
 export const MY_LITTLE_CRM_RELEASES_URL = `${MY_LITTLE_CRM_GITHUB_URL}/releases`;
 export const MY_LITTLE_CRM_LICENSE_URL = `${MY_LITTLE_CRM_GITHUB_URL}/blob/main/LICENSE`;
 export const MY_LITTLE_CRM_CHANGELOG_URL =

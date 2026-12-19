@@ -1,0 +1,196 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Search RePass Cloud: Products, Books, News and More"
+  exactTitle
+  description="Search the RePass Cloud website: our software products, the How-To-Use-AI.com books, engineering work, news articles, careers and legal documents."
+  searchable={false}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <h1>Search</h1>
+      <form class="search-form" action="/search/" method="get" role="search">
+        <label for="search-input" class="sr-only">Search the site</label>
+        <input
+          id="search-input"
+          name="q"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Search products, books, news…"
+        />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+      <noscript>
+        <p class="note small" style="margin-top:20px">
+          Search needs JavaScript. Every page is also listed in the <a href="/sitemap-index.xml">sitemap</a>.
+        </p>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="wrap-narrow">
+      <p id="search-status" class="muted" role="status" aria-live="polite"></p>
+      <ol id="search-results" class="search-results"></ol>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (() => {
+    const input = document.getElementById('search-input');
+    const form = input.form;
+    const status = document.getElementById('search-status');
+    const list = document.getElementById('search-results');
+    let pagefind;
+    let timer;
+    let latest = 0;
+
+    const load = async () => {
+      if (!pagefind) {
+        // Built by `pagefind --site dist` after `astro build`; absent in `astro dev`.
+        pagefind = await import('/pagefind/pagefind.js');
+        await pagefind.init();
+      }
+      return pagefind;
+    };
+
+    const setQueryInUrl = (q) => {
+      const url = new URL(location.href);
+      if (q) url.searchParams.set('q', q);
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    };
+
+    const render = (items) => {
+      list.replaceChildren(
+        ...items.map((r) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = r.url;
+          a.textContent = r.meta?.title || r.url;
+          const h = document.createElement('h2');
+          h.append(a);
+          const path = document.createElement('p');
+          path.className = 'search-path';
+          path.textContent = r.url.replace(/\/$/, '') || '/';
+          const excerpt = document.createElement('p');
+          // Pagefind escapes page text and wraps matches in <mark>.
+          excerpt.innerHTML = r.excerpt;
+          li.append(h, path, excerpt);
+          return li;
+        }),
+      );
+    };
+
+    const run = async (q) => {
+      const id = ++latest;
+      setQueryInUrl(q);
+      if (!q) {
+        status.textContent = '';
+        list.replaceChildren();
+        return;
+      }
+      let pf;
+      try {
+        pf = await load();
+      } catch {
+        status.textContent = 'Search isn’t available right now. Every page is listed in the sitemap.';
+        return;
+      }
+      const search = await pf.search(q);
+      if (id !== latest) return;
+      const items = await Promise.all(search.results.slice(0, 20).map((r) => r.data()));
+      if (id !== latest) return;
+      const n = search.results.length;
+      status.textContent =
+        n === 0 ? `No results for “${q}”.` : `${n} ${n === 1 ? 'result' : 'results'} for “${q}”${n > 20 ? ', showing the first 20' : ''}.`;
+      render(items);
+    };
+
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => run(input.value.trim()), 180);
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearTimeout(timer);
+      run(input.value.trim());
+    });
+
+    const initial = new URLSearchParams(location.search).get('q');
+    if (initial) {
+      input.value = initial;
+      run(initial.trim());
+    }
+    input.focus();
+  })();
+</script>
+
+<style>
+  .search-form {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-size: 1.1rem;
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  .search-form input:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+  }
+
+  .search-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .search-results li {
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .search-results h2 {
+    margin: 0 0 4px;
+    font-size: 1.2rem;
+  }
+
+  .search-results p {
+    margin: 0;
+  }
+
+  .search-results .search-path {
+    margin-bottom: 8px;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+  }
+
+  .search-results :global(mark) {
+    background: #f6e3f0;
+    color: var(--ink);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 560px) {
+    .search-form {
+      flex-direction: column;
+    }
+  }
+</style>

@@ -1,0 +1,429 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ReleaseNotesSummary from '../../../components/ReleaseNotesSummary.astro';
+import {
+  FRK_DOCS_URL,
+  FRK_GITHUB_URL,
+  FRK_ICON,
+  FRK_OG_IMAGE,
+  FRK_PUBDEV_URL,
+  FRK_VERSION,
+} from '../../../consts';
+import { products } from '../../../data/products';
+
+const product = products.find((p) => p.slug === 'frk')!;
+const versionNumber = FRK_VERSION.replace(/^v/, '');
+const issue = (n: number) => `${FRK_GITHUB_URL}/issues/${n}`;
+
+// Everything here is verifiable from the flutter-release-kit README, CHANGELOG
+// and doc/ on main. Keep "in progress" items out of the shipped lists.
+const features = [
+  { title: 'Set up once', desc: 'frk init writes release.yaml from your app: its name, platform folders, Android application ID and changelog style. frk doctor checks the tools, the config, the signing key and its expiry, and file permissions.' },
+  { title: 'One key per app', desc: 'frk keys init android creates an upload key for this app, outside the repository, with folders 700 and files 600. You can register an existing key instead.' },
+  { title: 'Versions that only go up', desc: 'A release must be higher than the last vX.Y.Z tag, and the build number rises on every build, so a store never sees the same one twice. patch, minor and major work out the next version for you.' },
+  { title: 'Checked before it builds', desc: 'A release starts from a clean release branch, needs a changelog section if you ask for one, opens the signing key, and runs flutter analyze and flutter test.' },
+  { title: 'Verified after it builds', desc: 'Every .aab and .apk is checked for its signer and application ID before the release is tagged. A debug-signed build, or one signed by another key, is rejected.' },
+  { title: 'A record of every release', desc: 'dist/vX.Y.Z/ holds the artefacts, SHA256SUMS, a release record and a JSON manifest. frk verify re-checks the folder before you upload it.' },
+  { title: 'Nothing left half done', desc: 'Any failure, or Ctrl+C, undoes the version commit and removes dist; nothing is tagged. frk release --abort cleans up after a release that was killed outright.' },
+  { title: 'Day-to-day builds', desc: 'frk devices lists phones, emulators and simulators. frk run boots one and runs with hot reload, and frk build --deploy installs and launches a quick build.' },
+  { title: 'Secrets stay secret', desc: 'Passwords reach keytool, Gradle and bundletool through environment variables or private temporary files. They never appear on a command line, in the output or in a release record.' },
+];
+
+const releaseSteps = [
+  'Check for a clean branch and fetch tags.',
+  'Check the new version is higher than the last tag.',
+  'Check for a changelog section for this version.',
+  'Open the signing key, and match its pinned fingerprint.',
+  'Run flutter analyze and flutter test.',
+  'Commit the version.',
+  'Build each target.',
+  'Verify each Android build’s signer and application ID.',
+  'Write dist/vX.Y.Z/ with checksums, a release record and a manifest.',
+  'Tag vX.Y.Z. Pushing is left to you.',
+];
+
+const targets = [
+  { name: 'Android', build: 'Yes', release: 'Signed .aab (Google Play) and/or .apk, verified' },
+  { name: 'Web', build: 'Yes', release: '.zip of build/web' },
+  { name: 'Linux', build: 'Yes', release: '.tar.gz' },
+  { name: 'iOS', build: 'Yes', release: 'In progress', issue: 11 },
+  { name: 'macOS', build: 'Yes', release: 'In progress', issue: 4 },
+  { name: 'Windows', build: 'Yes', release: 'In progress', issue: 13 },
+];
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'frk (Flutter Release Kit)',
+  alternateName: 'flutter_release_kit',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'macOS, Linux, Windows',
+  softwareVersion: versionNumber,
+  description:
+    'frk is a free, open-source command-line tool that builds, deploys and releases Flutter apps the same way in every app, with version checks, verified Android signing and per-app keys kept out of the repository.',
+  url: 'https://repasscloud.com/products/frk/',
+  image: new URL(FRK_ICON, 'https://repasscloud.com').href,
+  downloadUrl: FRK_PUBDEV_URL,
+  codeRepository: FRK_GITHUB_URL,
+  releaseNotes: 'https://repasscloud.com/products/frk/release-notes/',
+  license: 'https://opensource.org/license/mit',
+  author: {
+    '@type': 'Organization',
+    name: 'RePass Cloud Pty Ltd',
+    url: 'https://repasscloud.com',
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Products', item: 'https://repasscloud.com/products/' },
+    { '@type': 'ListItem', position: 2, name: 'frk', item: 'https://repasscloud.com/products/frk/' },
+  ],
+};
+---
+
+<Layout
+  title="frk: Verified, Repeatable Releases for Flutter Apps"
+  exactTitle
+  description="frk is a free, open-source CLI that builds, signs, verifies and releases Flutter apps the same way in every app, from your own machine, with no telemetry."
+  ogImagePath={FRK_OG_IMAGE}
+  ogImageAlt="frk: one release process for Flutter apps, run from your own machine."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <section class="page-hero">
+    <div class="wrap frk-hero-grid">
+      <div>
+        <ol class="breadcrumb">
+          <li><a href="/products/">Products</a></li>
+          <li aria-current="page">frk</li>
+        </ol>
+        <div class="frk-title">
+          <img src={FRK_ICON} alt="" width="64" height="64" />
+          <h1>frk <span class="frk-sub">Flutter Release Kit</span></h1>
+        </div>
+        <p class="lead">
+          frk builds, deploys and releases Flutter apps, the same way in every app. It runs on your own
+          machine: no CI service, no cloud account, no telemetry. Building and releasing are offline;
+          getting a release into a store is a separate step you ask for.
+        </p>
+        <div class="actions">
+          <a href="#install" class="btn btn-primary">Install {FRK_VERSION}</a>
+          <a href={FRK_GITHUB_URL} class="btn btn-quiet" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a href={FRK_PUBDEV_URL} class="btn btn-quiet" target="_blank" rel="noopener">pub.dev ↗</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Version</dt><dd>{FRK_VERSION}</dd></div>
+          <div><dt>Runs on</dt><dd>macOS, Linux and Windows</dd></div>
+          <div><dt>Price</dt><dd>Free, MIT licence</dd></div>
+          <div><dt>Changes</dt><dd><a href="/products/frk/release-notes/">Release notes</a></dd></div>
+        </dl>
+      </div>
+      <figure class="frk-mark">
+        <img src="/img/frk/frk-logo-dark.svg" alt="The frk logo: a terminal prompt on a tag, beside the word frk." width="2028" height="516" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split-wide">
+      <div>
+        <h2 style="margin-bottom:20px">What frk is for</h2>
+        <p class="muted">
+          A Flutter app ships to phones, desktops and the web from one codebase. frk gives that app one
+          release process to match: the same commands and the same rules in every repository, so a
+          release is something you can repeat, check and explain later.
+        </p>
+        <p class="muted">
+          You run a single command. frk checks the version, opens the signing key, runs your tests,
+          builds each target, verifies what it built and writes a record of the release. If any step
+          fails, it stops, says what to do, and puts everything back as it was.
+        </p>
+        <p class="muted">
+          <a class="text-link" href="/news/introducing-frk/">Read the introduction to frk</a>
+        </p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">How it behaves</h3>
+        <ul class="checks">
+          <li>Runs on your machine, with your own Flutter, including an FVM-pinned version</li>
+          <li><code>frk build</code> and <code>frk release</code> never push, upload or contact a store</li>
+          <li>Signing keys and passwords stay outside the repository</li>
+          <li>No frk account and no telemetry</li>
+          <li>Stops at the first problem, with a message that says what to do</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>A release, start to finish</h2>
+        <p>One command, from <code>pubspec.yaml</code> to a tagged, checked release folder.</p>
+      </div>
+      <div class="split-wide frk-release">
+        <pre class="terminal" aria-label="Example output of frk release patch web"><code><span class="prompt">$</span> frk release patch web
+==&gt; Checking the repository
+Branch main, commit cb5077f68f25
+
+==&gt; Checking the version
+Next patch version after v1.3.2: v1.3.3
+Last release: v1.3.2
+pubspec.yaml: 1.3.2+13  -&gt;  1.3.3+14
+CHANGELOG.md has a [1.3.3] section.
+
+==&gt; flutter analyze
+==&gt; flutter test
+==&gt; Committing version 1.3.3+14
+==&gt; Building web
+<span class="dim">$ flutter build web --release</span>
+
+<span class="ok">==&gt; Released my-app v1.3.3 (build 14)</span>
+  dist/v1.3.3/my-app-1.3.3+14-web.zip
+  dist/v1.3.3/SHA256SUMS
+  dist/v1.3.3/release-record.txt
+  dist/v1.3.3/release-manifest.json
+
+Nothing has been pushed. Next:
+  1. Push the release commit and tag:
+       git push origin main v1.3.3
+  2. Publish dist/v1.3.3/my-app-1.3.3+14-web.zip to your web host.</code></pre>
+        <div>
+          <h3 style="margin-bottom:12px">What happens, in order</h3>
+          <ol class="frk-steps">
+            {releaseSteps.map((s) => <li>{s}</li>)}
+          </ol>
+          <p class="small muted">
+            Every step before the commit changes nothing. A failure after it, or Ctrl+C, undoes the commit
+            and removes the release folder, and nothing is tagged.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><h2>What frk does</h2></div>
+      <dl class="caps three">
+        {features.map((item) => (
+          <div><dt>{item.title}</dt><dd>{item.desc}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Platform support</h2>
+        <p>Quick builds and deploys work for all six Flutter targets today. Signed releases cover three so far.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">Target</th><th scope="col">Quick build and deploy</th><th scope="col">Release</th></tr></thead>
+          <tbody>
+            {targets.map((t) => (
+              <tr>
+                <th scope="row" style="color:var(--ink);font-size:1rem">{t.name}</th>
+                <td>{t.build}</td>
+                <td class="muted">
+                  {t.release}
+                  {t.issue && (
+                    <>
+                      {' '}(<a href={issue(t.issue)} target="_blank" rel="noopener">#{t.issue} ↗</a>)
+                    </>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:18px">
+        frk itself runs on macOS, Linux and Windows. Flutter can’t
+        cross-compile desktop or Apple targets, so each host builds its own: a Mac builds Android, web,
+        iOS and macOS; Linux builds Android, web and Linux; Windows builds Android, web and Windows. frk
+        says so instead of silently skipping a target.
+      </p>
+    </div>
+  </section>
+
+  <section class="section ink-band" id="roadmap">
+    <div class="wrap split-wide">
+      <div>
+        <h2 style="margin-bottom:20px">Where frk is going</h2>
+        <p>
+          The goal is one release process for a Flutter app on every platform it ships to, from the first
+          build to the store, run from your own machine. These are in progress now.
+        </p>
+      </div>
+      <ul class="checks frk-roadmap">
+        <li><strong>Signed releases for iOS, macOS and Windows.</strong> The same checks, verification and records that Android releases get today.</li>
+        <li><strong>Publishing to the stores.</strong> A separate, explicit <code>frk publish</code> step, Google Play first and then App Store Connect. Every write can be previewed with <code>--dry-run</code>, and production asks a second time.</li>
+        <li><strong>A readier <code>frk doctor</code>.</strong> Checks that Xcode, CocoaPods and the Android SDK licence are ready before a build, each with the command that fixes it.</li>
+        <li><strong>The same principles.</strong> Building and releasing stay offline, frk still never pushes git, and there is still no account or telemetry.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap split-wide">
+      <div>
+        <h2 style="margin-bottom:20px">Install</h2>
+        <p class="muted">
+          frk is a Dart package on <a href={FRK_PUBDEV_URL} target="_blank" rel="noopener">pub.dev ↗</a>.
+          Make sure <code>~/.pub-cache/bin</code> is on your <code>PATH</code> (Dart prints the line to add),
+          then run <code>frk --help</code>.
+        </p>
+        <pre class="terminal"><code>dart pub global activate flutter_release_kit</code></pre>
+        <h3 style="margin:28px 0 10px;font-size:1.08rem">You also need</h3>
+        <ul class="checks">
+          <li>Flutter</li>
+          <li>A JDK 17 or later, for <code>keytool</code></li>
+          <li>For Android: Android SDK build-tools and platform-tools</li>
+          <li>For iOS and macOS: Xcode</li>
+        </ul>
+        <p class="small muted">
+          frk is free and open source under the MIT licence. The
+          <a href={FRK_DOCS_URL} target="_blank" rel="noopener">full guide ↗</a> covers machine setup, key
+          backups and Google Play step by step.
+        </p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Quick start</h3>
+        <pre class="terminal"><code>cd my_app
+frk init                <span class="dim"># writes release.yaml from your app</span>
+frk init --gradle       <span class="dim"># the signing snippet for build.gradle(.kts)</span>
+frk keys init android   <span class="dim"># this app's upload key</span>
+frk doctor              <span class="dim"># every line should be ✓</span>
+
+frk release v1.0.0 android --dry-run   <span class="dim"># rehearse</span>
+frk release v1.0.0 android
+frk verify
+git push origin main v1.0.0</code></pre>
+        <h3 style="margin:28px 0 12px">Day to day</h3>
+        <pre class="terminal"><code>frk devices
+frk run "iPhone 17"
+frk build --deploy "Pixel 9"
+frk install v1.0.0 "Pixel 9"</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <ReleaseNotesSummary product={product} />
+      <p class="small muted" style="margin:28px 0 0">
+        Flutter and Dart are trademarks of Google LLC. frk is not endorsed by or affiliated with Google LLC.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .frk-hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .frk-title {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .frk-title img {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+  }
+
+  .frk-sub {
+    display: block;
+    font-size: 0.42em;
+    font-weight: 600;
+    color: var(--ink-2);
+    letter-spacing: 0;
+  }
+
+  .frk-mark {
+    margin: 0;
+    padding: 48px 40px;
+    border-radius: var(--radius);
+    background: #090c30;
+  }
+
+  .frk-mark img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .frk-release {
+    align-items: start;
+  }
+
+  .frk-steps {
+    margin: 0 0 18px;
+    padding-left: 1.4em;
+  }
+
+  .frk-steps li {
+    margin: 0.35em 0;
+  }
+
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .checks li {
+    position: relative;
+    padding: 12px 0 12px 30px;
+    border-top: 1px solid var(--line);
+  }
+
+  .checks li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 19px;
+    width: 12px;
+    height: 7px;
+    border-left: 2px solid var(--violet);
+    border-bottom: 2px solid var(--violet);
+    transform: rotate(-45deg);
+  }
+
+  .frk-roadmap li {
+    border-top-color: rgb(255 255 255 / 0.18);
+  }
+
+  .frk-roadmap li::before {
+    border-color: currentColor;
+  }
+
+  .frk-roadmap strong {
+    color: var(--on-ink);
+  }
+
+  @media (max-width: 960px) {
+    .frk-hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .frk-mark {
+      max-width: 420px;
+    }
+  }
+</style>

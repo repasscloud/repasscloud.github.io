@@ -92,6 +92,35 @@ for (const c of cards) {
   console.log(`Wrote public/img/${c.file}`);
 }
 
+// frk: the product's own tag mark (public/img/frk/frk-tag.svg, from the
+// repasscloud/flutter-release-kit repo's assets/branding/) on the right of a
+// standard card, plus a square 512 px icon for product lists.
+{
+  const tagSvg = readFileSync(join(root, 'public', 'img', 'frk', 'frk-tag.svg'), 'utf8');
+  const tagInner = tagSvg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>.*?<\/title>/, '');
+  // The tag's viewBox is 74 133 958 496.
+  const placeTag = (x, y, width) => {
+    const s = width / 958;
+    return `<g fill="#090C30" transform="translate(${x - 74 * s} ${y - 133 * s}) scale(${s})">${tagInner}</g>`;
+  };
+
+  const base = card({
+    kicker: 'Product',
+    title: 'frk',
+    lines: ['One release process for Flutter apps,', 'run from your own machine. Free and open source.'],
+  });
+  const tagW = 300;
+  const withTag = base.replace('</svg>', `${placeTag(W - tagW - 90, 230, tagW)}</svg>`);
+  await sharp(Buffer.from(withTag)).png().toFile(join(outDir, 'og-frk.png'));
+  console.log('Wrote public/img/og-frk.png');
+
+  const iconW = 400;
+  const iconH = (496 * iconW) / 958;
+  const icon = `<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg"><rect width="512" height="512" fill="#090C30"/>${placeTag(56, (512 - iconH) / 2, iconW)}</svg>`;
+  await sharp(Buffer.from(icon)).png().toFile(join(outDir, 'frk-icon.png'));
+  console.log('Wrote public/img/frk-icon.png');
+}
+
 // Publishing card: copy on the left, Book 1 cover on the right.
 {
   const coverPath = join(root, 'src', 'assets', 'books', 'book-01-cover.jpg');

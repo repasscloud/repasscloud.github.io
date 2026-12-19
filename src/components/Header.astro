@@ -33,17 +33,29 @@ const isActive = (href: string) => currentPath.startsWith(href);
       ))}
     </nav>
 
-    <button
-      class="menu-toggle"
-      id="menu-toggle"
-      type="button"
-      aria-label="Menu"
-      aria-expanded="false"
-      aria-controls="mobile-nav"
-    >
-      <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" /></svg>
-      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" /></svg>
-    </button>
+    <div class="header-actions">
+      <a
+        class="header-search"
+        href="/search/"
+        aria-label="Search the site"
+        aria-current={currentPath.startsWith('/search/') ? 'page' : undefined}
+        title="Search (press /)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" fill="none" /><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" /></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" /></svg>
+      </button>
+    </div>
   </div>
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="Primary" hidden>
@@ -80,6 +92,17 @@ const isActive = (href: string) => currentPath.startsWith(href);
     document.addEventListener('click', (event) => {
       if (menu.hidden || !(event.target instanceof Node)) return;
       if (!menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    });
+
+    // "/" opens site search, unless the visitor is typing in a field.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+      const el = event.target;
+      if (el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      const field = document.getElementById('search-input');
+      event.preventDefault();
+      if (field) field.focus();
+      else location.href = '/search/';
     });
 
     window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => {

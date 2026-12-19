@@ -143,7 +143,9 @@ export async function getChangelog(url: string, options: ChangelogOptions = {}):
   const entries: ReleaseEntry[] = [];
   for (const section of sections) {
     const body = section.body.join('\n').trim();
-    const unreleased = section.version.toLowerCase() === 'unreleased';
+    // "## [Unreleased]", or a numbered version still in development: "## [0.3.0] - Unreleased".
+    const unreleased =
+      section.version.toLowerCase() === 'unreleased' || section.date?.trim().toLowerCase() === 'unreleased';
     if (!body || (unreleased && !includeUnreleased)) continue;
 
     const markdown = `${body}\n\n${definitionLines.join('\n')}\n`;

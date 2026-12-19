@@ -48,7 +48,7 @@ const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
             <div class="product-body">
               <p class="kicker">{p.kind}</p>
               <h2>
-                {p.destination === 'internal' ? <a href={p.href}>{p.name}</a> : p.name}
+                {p.destination === 'internal' ? <a href={p.href}>{p.name}</a> : p.name}{' '}
                 {p.version && <span class="tag">{p.version}</span>}
                 {p.status === 'preview' && <span class="tag tag-neutral">{p.statusLabel}</span>}
               </h2>
