@@ -17,7 +17,7 @@ const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
       </span>
       <div>
         <h4>
-          {p.name}
+          {p.name}{' '}
           {p.version && <span class="tag">{p.version}</span>}
         </h4>
         <p>{p.tagline}</p>
