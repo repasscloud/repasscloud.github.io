@@ -23,6 +23,11 @@ import {
   ORBIT_GUARD_ICON,
   ORBIT_GUARD_PLAY_URL,
   ORBIT_GUARD_VERSION,
+  TELECUE_APP_STORE_URL,
+  TELECUE_CHANGELOG_URL,
+  TELECUE_GITHUB_URL,
+  TELECUE_ICON,
+  TELECUE_VERSION,
 } from '../consts';
 
 export type ProductStatus = 'active' | 'preview';
@@ -71,6 +76,29 @@ export interface Product {
 }
 
 export const products: Product[] = [
+  {
+    slug: 'telecue',
+    name: 'TeleCue',
+    tagline: 'A free teleprompter for Mac, iPhone and iPad that scrolls your script at your speaking pace.',
+    description:
+      'TeleCue turns a text or Markdown script into a smooth prompt for videos, podcasts, presentations and calls. On a Mac the prompter floats above your other apps; on iPhone and iPad it fills the screen. It is open source, with no account, ads or tracking, and your scripts stay on your device.' +
+      (TELECUE_APP_STORE_URL ? '' : ' The Mac app is available now; iPhone and iPad are coming soon to the App Store.'),
+    status: 'active',
+    statusLabel: 'Active product · open source',
+    destination: 'internal',
+    href: '/products/telecue/',
+    githubUrl: TELECUE_GITHUB_URL,
+    ...(TELECUE_APP_STORE_URL ? { appStoreUrl: TELECUE_APP_STORE_URL } : {}),
+    monogram: 'TC',
+    colour: '#0b1220',
+    kind: 'Teleprompter app',
+    iconImage: TELECUE_ICON,
+    version: TELECUE_VERSION,
+    changelogUrl: TELECUE_CHANGELOG_URL,
+    releaseNotesHref: '/products/telecue/release-notes/',
+    tags: ['Swift', 'SwiftUI', 'macOS', 'iOS', 'iPadOS', 'Offline'],
+    showOnHomepage: true,
+  },
   {
     slug: 'frk',
     name: 'frk',

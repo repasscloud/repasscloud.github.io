@@ -1,0 +1,493 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../../layouts/Layout.astro';
+import AppStoreBadge from '../../../components/AppStoreBadge.astro';
+import ReleaseNotesSummary from '../../../components/ReleaseNotesSummary.astro';
+import {
+  TELECUE_APP_STORE_URL,
+  TELECUE_GITHUB_URL,
+  TELECUE_ICON,
+  TELECUE_OG_IMAGE,
+  TELECUE_RELEASES_URL,
+  TELECUE_VERSION,
+} from '../../../consts';
+import { products } from '../../../data/products';
+import macHero from '../../../assets/products/telecue/mac-1-editor-and-prompter.webp';
+import macMarkdown from '../../../assets/products/telecue/mac-3-markdown.webp';
+import macMirror from '../../../assets/products/telecue/mac-4-mirror.webp';
+import macSettings from '../../../assets/products/telecue/mac-5-settings.webp';
+import iphoneEditor from '../../../assets/products/telecue/iphone-1-editor.webp';
+import iphonePrompter from '../../../assets/products/telecue/iphone-2-prompter.webp';
+import iphoneReading from '../../../assets/products/telecue/iphone-3-reading.webp';
+import ipadPrompter from '../../../assets/products/telecue/ipad-2-prompter.webp';
+
+const product = products.find((p) => p.slug === 'telecue')!;
+const onAppStore = Boolean(TELECUE_APP_STORE_URL);
+
+// Release assets follow TeleCue-<version>-<arch>-apple-darwin.zip on GitHub Releases.
+const versionNumber = TELECUE_VERSION.replace(/^v/, '');
+const releaseBase = `${TELECUE_RELEASES_URL}/download/${TELECUE_VERSION}`;
+const downloads = [
+  { name: 'Mac with Apple silicon', file: `TeleCue-${versionNumber}-aarch64-apple-darwin.zip` },
+  { name: 'Mac with Intel', file: `TeleCue-${versionNumber}-x86_64-apple-darwin.zip` },
+];
+
+// Everything here is verifiable from the telecue README, CHANGELOG and docs/ on main.
+const features = [
+  { title: 'Scrolls at your pace', desc: 'Choose 80 to 250 words per minute. TeleCue shows the word count and reading time before you start.' },
+  { title: 'Text and Markdown', desc: 'Write or paste a script, or open a .txt, .md or .markdown file. Headings, lists and emphasis are formatted, and only the words you’ll say are counted.' },
+  { title: 'Focus guide', desc: 'A line that keeps your eyes in one place. Move it up or down the screen to suit your camera, or turn it off.' },
+  { title: 'Lose your place, carry on', desc: 'Scroll by hand at any time and TeleCue continues from there at the same pace.' },
+  { title: 'Mirror mode', desc: 'Flips the text for teleprompter glass, which reflects it back the right way round.' },
+  { title: 'Ready when you are', desc: 'Your script is saved as you type and is there when you reopen the app. The display stays awake while the prompter is open.' },
+];
+
+const editorKeys = [
+  { keys: 'Command-N, Command-O', action: 'New script, open a script' },
+  { keys: 'Command-S, Shift-Command-S', action: 'Save, save as' },
+  { keys: 'Shift-Command-P', action: 'Open the prompter' },
+  { keys: 'Command-Plus, Command-Minus', action: 'Change text size' },
+  { keys: 'Option-Up, Option-Down', action: 'Change pace by 5 words per minute' },
+];
+
+const prompterKeys = [
+  { keys: 'Space', action: 'Play or pause' },
+  { keys: 'R', action: 'Restart from the beginning' },
+  { keys: 'Up, Down', action: 'Change pace by 5 words per minute' },
+  { keys: 'M', action: 'Mirror the text' },
+  { keys: 'F', action: 'Enter or leave borderless mode' },
+];
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'TeleCue',
+  applicationCategory: 'MultimediaApplication',
+  applicationSubCategory: 'Teleprompter',
+  operatingSystem: onAppStore ? 'macOS 14 or later, iOS 17 or later, iPadOS 17 or later' : 'macOS 14 or later',
+  softwareVersion: versionNumber,
+  isAccessibleForFree: true,
+  description:
+    'TeleCue is a free, open-source teleprompter that scrolls a text or Markdown script at your speaking pace. No account, ads or tracking.',
+  url: 'https://repasscloud.com/products/telecue/',
+  image: new URL(TELECUE_ICON, 'https://repasscloud.com').href,
+  downloadUrl: onAppStore ? [TELECUE_APP_STORE_URL, TELECUE_RELEASES_URL] : TELECUE_RELEASES_URL,
+  releaseNotes: 'https://repasscloud.com/products/telecue/release-notes/',
+  license: 'https://opensource.org/license/mit',
+  author: {
+    '@type': 'Organization',
+    name: 'RePass Cloud Pty Ltd',
+    url: 'https://repasscloud.com',
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Products', item: 'https://repasscloud.com/products/' },
+    { '@type': 'ListItem', position: 2, name: 'TeleCue', item: 'https://repasscloud.com/products/telecue/' },
+  ],
+};
+---
+
+<Layout
+  title="TeleCue: A Free Teleprompter for Mac, iPhone and iPad"
+  exactTitle
+  description="TeleCue is a free, open-source teleprompter for Mac, iPhone and iPad. It scrolls your script at your speaking pace, with no account, ads or tracking."
+  ogImagePath={TELECUE_OG_IMAGE}
+  ogImageAlt="TeleCue: a free teleprompter for Mac, iPhone and iPad."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <section class="page-hero">
+    <div class="wrap tc-hero-grid">
+      <div>
+        <ol class="breadcrumb">
+          <li><a href="/products/">Products</a></li>
+          <li aria-current="page">TeleCue</li>
+        </ol>
+        <div class="tc-title">
+          <img src={TELECUE_ICON} alt="" width="64" height="64" />
+          <h1>TeleCue</h1>
+        </div>
+        <p class="lead">
+          Read your script while you look at the camera. TeleCue is a teleprompter for Mac, iPhone and iPad
+          that scrolls at your speaking pace, for videos, podcasts, presentations and calls.
+        </p>
+        <div class="actions">
+          <a href="#download" class="btn btn-primary">Download for Mac</a>
+          <a href={TELECUE_GITHUB_URL} class="btn btn-quiet" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          {onAppStore && <AppStoreBadge href={TELECUE_APP_STORE_URL} productName="TeleCue" />}
+        </div>
+        {!onAppStore && (
+          <p class="tc-soon"><span class="tag">Coming soon</span> iPhone and iPad, on the App Store.</p>
+        )}
+      </div>
+      <figure class="tc-shot">
+        <Image
+          src={macHero}
+          alt="TeleCue on a Mac: the script editor, with the black prompter window floating above it and a blue guide line under the words being read."
+          widths={[480, 800, 1280]}
+          sizes="(max-width: 960px) 100vw, 600px"
+          loading="eager"
+        />
+      </figure>
+    </div>
+    <div class="wrap">
+      <dl class="facts tc-facts">
+        <div><dt>Version</dt><dd>{TELECUE_VERSION}</dd></div>
+        <div><dt>Platforms</dt><dd>Mac, iPhone and iPad</dd></div>
+        <div><dt>Price</dt><dd>Free, no ads or in-app purchases</dd></div>
+        <div><dt>Privacy</dt><dd>No account; scripts stay on your device</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head"><h2>Made for reading aloud</h2></div>
+      <dl class="caps three">
+        {features.map((item) => (
+          <div><dt>{item.title}</dt><dd>{item.desc}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>On your Mac</h2>
+        <p>The prompter floats above your other apps, so you can place it right by the camera.</p>
+      </div>
+      <figure class="tc-video">
+        <video
+          controls
+          muted
+          playsinline
+          preload="none"
+          poster="/img/telecue/mac-demo-poster.webp"
+          width="1280"
+          height="720"
+          aria-label="TeleCue on a Mac: a script is opened in the prompter, scrolls at 150 words per minute, and is then mirrored. No sound."
+        >
+          <source src="/img/telecue/mac-demo.mp4" type="video/mp4" />
+        </video>
+        <figcaption>A script opened, played and mirrored on a Mac. 21 seconds, no sound.</figcaption>
+      </figure>
+      <div class="tc-mac-shots">
+        <figure>
+          <Image src={macMarkdown} alt="The Mac prompter showing a Markdown script with bullet points and italic text formatted." widths={[400, 800]} sizes="(max-width: 700px) 100vw, 370px" />
+          <figcaption>Markdown, formatted for reading</figcaption>
+        </figure>
+        <figure>
+          <Image src={macMirror} alt="The Mac prompter with its text mirrored for teleprompter glass." widths={[400, 800]} sizes="(max-width: 700px) 100vw, 370px" />
+          <figcaption>Mirrored for teleprompter glass</figcaption>
+        </figure>
+        <figure>
+          <Image src={macSettings} alt="TeleCue settings on a Mac: pace, text size, line spacing, focus guide and mirror mode." widths={[400, 800]} sizes="(max-width: 700px) 100vw, 370px" />
+          <figcaption>Pace, text and focus guide settings</figcaption>
+        </figure>
+      </div>
+      <ul class="checks tc-mac-points">
+        <li>An optional borderless mode hides the window frame</li>
+        <li>Save, Save As and Open Recent, and scripts open from Finder</li>
+        <li>On a call, share a single window: the prompter may be visible if you share your whole screen</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section ink-band">
+    <div class="wrap">
+      <div class="tc-mobile-head">
+        <div>
+          <h2>On iPhone and iPad</h2>
+          <p>
+            A full-screen prompter with controls that fade while you read. Tap the text to bring them back.
+          </p>
+          {!onAppStore && <p>Coming soon to the App Store.</p>}
+        </div>
+        <ul class="checks">
+          <li>Open scripts straight from Files</li>
+          <li>Works in portrait and landscape</li>
+          <li>Use a hardware keyboard or Bluetooth page turner as a remote</li>
+        </ul>
+      </div>
+      <div class="tc-mobile-shots">
+        <figure>
+          <Image src={iphoneEditor} alt="The script editor on an iPhone, with the reading time, pace and Start Prompter button at the bottom." widths={[300, 600]} sizes="(max-width: 700px) 60vw, 230px" />
+          <figcaption>Write or paste a script</figcaption>
+        </figure>
+        <figure>
+          <Image src={iphonePrompter} alt="The iPhone prompter with its playback, pace and focus guide controls showing." widths={[300, 600]} sizes="(max-width: 700px) 60vw, 230px" />
+          <figcaption>Set the pace and guide</figcaption>
+        </figure>
+        <figure>
+          <Image src={iphoneReading} alt="The iPhone prompter while reading, with the controls faded away." widths={[300, 600]} sizes="(max-width: 700px) 60vw, 230px" />
+          <figcaption>Read, with nothing in the way</figcaption>
+        </figure>
+        <figure class="tc-ipad">
+          <Image src={ipadPrompter} alt="The TeleCue prompter filling an iPad screen." widths={[400, 800]} sizes="(max-width: 700px) 90vw, 375px" />
+          <figcaption>The same prompter on iPad</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Mac keyboard shortcuts</h2>
+        <p>The single-key controls work only while the prompter is active, so they never interfere with typing.</p>
+      </div>
+      <div class="tc-keys">
+        <table class="data-table">
+          <caption>In the prompter</caption>
+          <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            {prompterKeys.map((k) => <tr><td><strong>{k.keys}</strong></td><td>{k.action}</td></tr>)}
+          </tbody>
+        </table>
+        <table class="data-table">
+          <caption>Anywhere in TeleCue</caption>
+          <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            {editorKeys.map((k) => <tr><td><strong>{k.keys}</strong></td><td>{k.action}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="section band">
+    <div class="wrap split-wide">
+      <div>
+        <h2 style="margin-bottom:20px">Get TeleCue</h2>
+        <p class="muted">
+          The Mac app needs macOS 14 or later. It’s signed by RePass Cloud and notarised by Apple. Unzip it and
+          move TeleCue to your Applications folder.
+        </p>
+        <p class="muted">
+          TeleCue is free and open source under the{' '}
+          <a href={`${TELECUE_GITHUB_URL}/blob/main/LICENSE`} target="_blank" rel="noopener">MIT licence ↗</a>.
+          Windows and Android versions are planned for 2027.
+        </p>
+        <h3 style="margin:28px 0 10px;font-size:1.08rem">Your scripts stay yours</h3>
+        <p class="muted">
+          TeleCue has no accounts, analytics or advertising, and it doesn’t connect to the internet. Your script
+          and settings are kept only on your device. Read the{' '}
+          <a href="/legal/telecue-privacy/">TeleCue privacy policy</a>.
+        </p>
+        <p class="muted">
+          Need help? See the{' '}
+          <a href={`${TELECUE_GITHUB_URL}/blob/main/docs/SUPPORT.md`} target="_blank" rel="noopener">support page ↗</a>.
+        </p>
+      </div>
+      <div>
+        <ul class="rows tc-downloads">
+          {downloads.map((d) => (
+            <li>
+              <div>
+                <h3>{d.name}</h3>
+                <p>{TELECUE_VERSION}, zip · <a href={`${releaseBase}/${d.file}.sha256`}>SHA-256<span class="sr-only"> checksum for {d.name}</span></a></p>
+              </div>
+              <a class="go" href={`${releaseBase}/${d.file}`}>Download<span class="sr-only"> for {d.name}</span></a>
+            </li>
+          ))}
+          <li>
+            <div>
+              <h3>Mac App Store</h3>
+              <p>{onAppStore ? 'Installs and updates through the App Store' : 'Coming soon'}</p>
+            </div>
+            {onAppStore && <a class="go" href={TELECUE_APP_STORE_URL} target="_blank" rel="noopener">App Store ↗</a>}
+          </li>
+          <li>
+            <div>
+              <h3>iPhone and iPad</h3>
+              <p>{onAppStore ? 'iOS or iPadOS 17 or later' : 'Coming soon to the App Store, for iOS and iPadOS 17 or later'}</p>
+            </div>
+            {onAppStore && <a class="go" href={TELECUE_APP_STORE_URL} target="_blank" rel="noopener">App Store ↗</a>}
+          </li>
+        </ul>
+        <h3 style="margin:28px 0 10px;font-size:1.08rem">Or install on a Mac with Homebrew</h3>
+        <pre class="terminal"><code>brew install --cask repasscloud/tap/telecue</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ReleaseNotesSummary product={product} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .tc-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .tc-title {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .tc-title img {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+  }
+
+  .tc-facts {
+    margin-top: 48px;
+  }
+
+  .tc-soon {
+    margin: 18px 0 0;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figure img,
+  .tc-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  figcaption {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .tc-mac-shots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .checks li {
+    position: relative;
+    padding: 12px 0 12px 30px;
+    border-top: 1px solid var(--line);
+  }
+
+  .checks li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 19px;
+    width: 12px;
+    height: 7px;
+    border-left: 2px solid var(--violet);
+    border-bottom: 2px solid var(--violet);
+    transform: rotate(-45deg);
+  }
+
+  .tc-mac-points {
+    max-width: var(--narrow);
+    margin-top: 40px;
+  }
+
+  .ink-band .checks li {
+    border-top-color: var(--ink-line);
+  }
+
+  .ink-band .checks li::before {
+    border-color: currentColor;
+  }
+
+  .tc-mobile-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 64px;
+    margin-bottom: 48px;
+  }
+
+  .tc-mobile-head h2 {
+    margin-bottom: 20px;
+  }
+
+  /* Column widths follow the screenshots' aspect ratios, so their heights match. */
+  .tc-mobile-shots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 0.46fr)) minmax(0, 0.75fr);
+    gap: 28px;
+  }
+
+  .tc-mobile-shots img {
+    border: 1px solid var(--ink-line);
+  }
+
+  .tc-keys {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 64px;
+    align-items: start;
+  }
+
+  .tc-keys caption {
+    text-align: left;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding-bottom: 8px;
+  }
+
+  .tc-downloads > li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .tc-downloads .go {
+    grid-column: auto;
+  }
+
+  @media (max-width: 960px) {
+    .tc-hero-grid,
+    .tc-mobile-head,
+    .tc-keys {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .tc-mac-shots {
+      grid-template-columns: 1fr;
+    }
+
+    .tc-mobile-shots {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 60%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+    }
+
+    .tc-mobile-shots .tc-ipad {
+      width: 90vw;
+    }
+
+    .tc-mobile-shots figure {
+      scroll-snap-align: start;
+    }
+  }
+</style>

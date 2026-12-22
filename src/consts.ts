@@ -63,6 +63,22 @@ export const FRK_OG_IMAGE = '/img/og-frk.png';
 // Update by hand when a new version is published to pub.dev.
 export const FRK_VERSION = 'v0.2.0';
 
+// TeleCue: free, MIT-licensed teleprompter for Mac, iPhone and iPad. The icon
+// (public/img/telecue/telecue-icon.svg) comes from the repo's res/ folder;
+// og-telecue.png and telecue-icon.png are rendered by script/generate-og-images.mjs.
+export const TELECUE_GITHUB_URL = 'https://github.com/repasscloud/telecue';
+export const TELECUE_RELEASES_URL = `${TELECUE_GITHUB_URL}/releases`;
+export const TELECUE_CHANGELOG_URL =
+  'https://raw.githubusercontent.com/repasscloud/telecue/refs/heads/main/CHANGELOG.md';
+export const TELECUE_ICON = '/img/telecue-icon.png';
+export const TELECUE_OG_IMAGE = '/img/og-telecue.png';
+// Update by hand on release. The Mac download links are built from it, so the
+// GitHub release must be published first.
+export const TELECUE_VERSION = 'v0.3.0';
+// App Store listing, one for Mac, iPhone and iPad. Empty until it's live:
+// setting it shows the badge and replaces "Coming soon" on the product page.
+export const TELECUE_APP_STORE_URL: string = '';
+
 export const MY_LITTLE_CRM_GITHUB_URL ='https://github.com/danijeljw-RPC/my-little-crm';
 export const MY_LITTLE_CRM_RELEASES_URL = `${MY_LITTLE_CRM_GITHUB_URL}/releases`;
 export const MY_LITTLE_CRM_LICENSE_URL = `${MY_LITTLE_CRM_GITHUB_URL}/blob/main/LICENSE`;

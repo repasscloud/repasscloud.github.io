@@ -121,6 +121,31 @@ for (const c of cards) {
   console.log('Wrote public/img/frk-icon.png');
 }
 
+// TeleCue: the app icon (public/img/telecue/telecue-icon.svg, from the
+// repasscloud/telecue repo's res/) on the right of a standard card, plus a
+// square 512 px icon for product lists.
+{
+  const iconSvg = readFileSync(join(root, 'public', 'img', 'telecue', 'telecue-icon.svg'), 'utf8');
+  const iconInner = iconSvg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  const base = card({
+    kicker: 'Product',
+    title: 'TeleCue',
+    lines: ['A free teleprompter for Mac, iPhone and iPad.', 'Your scripts stay on your device.'],
+  });
+  const size = 300;
+  const withIcon = base.replace(
+    '</svg>',
+    `<g transform="translate(${W - size - 90} 190) scale(${size / 1024})">${iconInner}</g></svg>`,
+  );
+  await sharp(Buffer.from(withIcon)).png().toFile(join(outDir, 'og-telecue.png'));
+  console.log('Wrote public/img/og-telecue.png');
+
+  // Full-bleed, because product lists round the corners themselves.
+  const icon = `<svg width="512" height="512" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><rect width="1024" height="1024" fill="#0B1220"/>${iconInner.replace(/<rect x="24"[^>]*\/>/g, '')}</svg>`;
+  await sharp(Buffer.from(icon)).png().toFile(join(outDir, 'telecue-icon.png'));
+  console.log('Wrote public/img/telecue-icon.png');
+}
+
 // Publishing card: copy on the left, Book 1 cover on the right.
 {
   const coverPath = join(root, 'src', 'assets', 'books', 'book-01-cover.jpg');

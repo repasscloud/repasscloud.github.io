@@ -1,0 +1,14 @@
+---
+import ReleaseNotesLayout from '../../../../layouts/ReleaseNotesLayout.astro';
+import { TELECUE_OG_IMAGE } from '../../../../consts';
+import { products } from '../../../../data/products';
+
+const product = products.find((p) => p.slug === 'telecue')!;
+---
+
+<ReleaseNotesLayout
+  product={product}
+  title="TeleCue Release Notes: Every Version of the App"
+  description="Release notes for TeleCue, the free teleprompter for Mac, iPhone and iPad: what was added, changed and fixed in each version of the app."
+  ogImagePath={TELECUE_OG_IMAGE}
+/>
