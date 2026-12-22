@@ -24,12 +24,12 @@ import ipadPrompter from '../../../assets/products/telecue/ipad-2-prompter.webp'
 const product = products.find((p) => p.slug === 'telecue')!;
 const onAppStore = Boolean(TELECUE_APP_STORE_URL);
 
-// Release assets follow TeleCue-<version>-<arch>-apple-darwin.zip on GitHub Releases.
+// Release assets follow TeleCue-<version>-<arch>-apple-darwin.dmg on GitHub Releases.
 const versionNumber = TELECUE_VERSION.replace(/^v/, '');
 const releaseBase = `${TELECUE_RELEASES_URL}/download/${TELECUE_VERSION}`;
 const downloads = [
-  { name: 'Mac with Apple silicon', file: `TeleCue-${versionNumber}-aarch64-apple-darwin.zip` },
-  { name: 'Mac with Intel', file: `TeleCue-${versionNumber}-x86_64-apple-darwin.zip` },
+  { name: 'Mac with Apple silicon', file: `TeleCue-${versionNumber}-aarch64-apple-darwin.dmg` },
+  { name: 'Mac with Intel', file: `TeleCue-${versionNumber}-x86_64-apple-darwin.dmg` },
 ];
 
 // Everything here is verifiable from the telecue README, CHANGELOG and docs/ on main.
@@ -268,8 +268,8 @@ const breadcrumbSchema = {
       <div>
         <h2 style="margin-bottom:20px">Get TeleCue</h2>
         <p class="muted">
-          The Mac app needs macOS 14 or later. It’s signed by RePass Cloud and notarised by Apple. Unzip it and
-          move TeleCue to your Applications folder.
+          The Mac app needs macOS 14 or later. It’s signed by RePass Cloud and notarised by Apple. Open the
+          DMG and drag TeleCue to your Applications folder.
         </p>
         <p class="muted">
           TeleCue is free and open source under the{' '}
@@ -293,9 +293,9 @@ const breadcrumbSchema = {
             <li>
               <div>
                 <h3>{d.name}</h3>
-                <p>{TELECUE_VERSION}, zip · <a href={`${releaseBase}/${d.file}.sha256`}>SHA-256<span class="sr-only"> checksum for {d.name}</span></a></p>
+                <p>{TELECUE_VERSION}, DMG · <a href={`${releaseBase}/${d.file}.sha256`}>SHA-256<span class="sr-only"> checksum for {d.name}</span></a></p>
               </div>
-              <a class="go" href={`${releaseBase}/${d.file}`}>Download<span class="sr-only"> for {d.name}</span></a>
+              <a class="btn btn-primary" href={`${releaseBase}/${d.file}`}>Download<span class="sr-only"> for {d.name}</span></a>
             </li>
           ))}
           <li>
@@ -303,14 +303,14 @@ const breadcrumbSchema = {
               <h3>Mac App Store</h3>
               <p>{onAppStore ? 'Installs and updates through the App Store' : 'Coming soon'}</p>
             </div>
-            {onAppStore && <a class="go" href={TELECUE_APP_STORE_URL} target="_blank" rel="noopener">App Store ↗</a>}
+            {onAppStore && <a class="btn btn-quiet" href={TELECUE_APP_STORE_URL} target="_blank" rel="noopener">App Store ↗</a>}
           </li>
           <li>
             <div>
               <h3>iPhone and iPad</h3>
               <p>{onAppStore ? 'iOS or iPadOS 17 or later' : 'Coming soon to the App Store, for iOS and iPadOS 17 or later'}</p>
             </div>
-            {onAppStore && <a class="go" href={TELECUE_APP_STORE_URL} target="_blank" rel="noopener">App Store ↗</a>}
+            {onAppStore && <a class="btn btn-quiet" href={TELECUE_APP_STORE_URL} target="_blank" rel="noopener">App Store ↗</a>}
           </li>
         </ul>
         <h3 style="margin:28px 0 10px;font-size:1.08rem">Or install on a Mac with Homebrew</h3>
@@ -456,8 +456,8 @@ const breadcrumbSchema = {
     grid-template-columns: 1fr auto;
   }
 
-  .tc-downloads .go {
-    grid-column: auto;
+  .tc-downloads .btn {
+    align-self: center;
   }
 
   @media (max-width: 960px) {
