@@ -1,0 +1,181 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { SITE_DOMAIN } from '../../consts';
+import { HOMEBREW_TAP, HOMEBREW_TAP_URL, brewInstall, brewPackages } from '../../data/homebrew';
+
+const groups = [
+  { id: 'apps', title: 'Mac apps', intro: 'Homebrew calls these casks. They go in your Applications folder.', items: brewPackages.filter((p) => p.kind === 'cask') },
+  { id: 'tools', title: 'Command-line tools', intro: 'Homebrew calls these formulae. They run from your terminal.', items: brewPackages.filter((p) => p.kind === 'formula') },
+];
+
+const tasks = [
+  { task: 'Update everything', app: 'brew update && brew upgrade', tool: 'brew update && brew upgrade' },
+  { task: 'Update one', app: 'brew upgrade --cask telecue', tool: 'brew upgrade frk' },
+  { task: 'See its details', app: 'brew info --cask telecue', tool: 'brew info frk' },
+  { task: 'Remove it', app: 'brew uninstall --cask telecue', tool: 'brew uninstall frk' },
+];
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'RePass Cloud software on Homebrew',
+  itemListElement: brewPackages.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.title,
+    url: new URL(p.href, SITE_DOMAIN).href,
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Products', item: 'https://repasscloud.com/products/' },
+    { '@type': 'ListItem', position: 2, name: 'Homebrew', item: 'https://repasscloud.com/products/homebrew/' },
+  ],
+};
+---
+
+<Layout
+  title="Install RePass Cloud Software with Homebrew on a Mac"
+  exactTitle
+  description="Install TeleCue, My Little CRM, frk, CurseDelete 2 and bigdl on a Mac with Homebrew. Commands, requirements and updates for every RePass Cloud package."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="breadcrumb">
+        <li><a href="/products/">Products</a></li>
+        <li aria-current="page">Homebrew</li>
+      </ol>
+      <h1>Install with Homebrew</h1>
+      <p class="lead">
+        Our Mac apps and command-line tools are on Homebrew, in one official tap. Copy a command below into
+        your terminal; you don’t need to add the tap first.
+      </p>
+      <div class="actions">
+        <a href="#apps" class="btn btn-primary">See the packages</a>
+        <a href={HOMEBREW_TAP_URL} class="btn btn-quiet" target="_blank" rel="noopener">Tap on GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((g, i) => (
+    <section id={g.id} class:list={['section', { band: i === 1 }]}>
+      <div class="wrap">
+        <div class="sec-head"><h2>{g.title}</h2><p>{g.intro}</p></div>
+        <ul class="rows brew-rows">
+          {g.items.map((p) => (
+            <li id={p.name}>
+              <span class="ico" aria-hidden="true">
+                {p.icon ? <img src={p.icon} alt="" width="48" height="48" loading="lazy" /> : '>_'}
+              </span>
+              <div>
+                <h3>
+                  <a href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}>{p.title}{p.external && ' ↗'}</a>{' '}
+                  <span class="tag">{p.version}</span>
+                </h3>
+                <p>{p.desc}</p>
+                <p class="brew-meta">{p.requires} · {p.licence} licence</p>
+              </div>
+              <pre class="terminal"><code>{brewInstall(p)}</code></pre>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><h2>Updating and removing</h2><p>Swap in the name of the app or tool you installed.</p></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">To do this</th><th scope="col">For an app</th><th scope="col">For a tool</th></tr></thead>
+          <tbody>
+            {tasks.map((t) => (
+              <tr><th scope="row" class="brew-task">{t.task}</th><td><code>{t.app}</code></td><td><code>{t.tool}</code></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap split-wide">
+      <div>
+        <h2 style="margin-bottom:20px">New to Homebrew?</h2>
+        <p class="muted">
+          Homebrew is a free package manager for the Mac. Install it from{' '}
+          <a href="https://brew.sh" target="_blank" rel="noopener">brew.sh ↗</a>, then run any command on this page.
+        </p>
+        <p class="muted">
+          Not on a Mac, or prefer a download? Each product’s page lists its other versions.{' '}
+          <a class="text-link" href="/products/">All products</a>
+        </p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">About the tap</h3>
+        <p class="muted">
+          A tap is a list of packages that Homebrew can install from. Ours is <code>{HOMEBREW_TAP}</code>. Each
+          package points to a specific release on GitHub, and Homebrew checks the download against its SHA-256
+          checksum before installing it.
+        </p>
+        <p class="muted">To add the tap and use shorter names:</p>
+        <pre class="terminal"><code>brew tap {HOMEBREW_TAP}
+brew install frk</code></pre>
+        <p class="muted">
+          Trouble installing? <a href={`${HOMEBREW_TAP_URL}/issues`} target="_blank" rel="noopener">Open an issue on the tap ↗</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .brew-rows > li {
+    grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 24px;
+    align-items: center;
+    padding: 28px 0;
+  }
+
+  .brew-rows .terminal {
+    margin: 0;
+  }
+
+  .brew-rows .brew-meta {
+    margin-top: 6px;
+    font-size: 0.9rem;
+  }
+
+  .brew-task {
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  td code {
+    white-space: nowrap;
+  }
+
+  .split-wide > * {
+    min-width: 0;
+  }
+
+  @media (max-width: 860px) {
+    .brew-rows > li {
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .brew-rows .terminal {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

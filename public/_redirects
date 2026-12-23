@@ -42,6 +42,10 @@
 /books   /publishing/  301
 /books/  /publishing/  301
 /press   /brand/  301
+/brew   /products/homebrew/  301
+/brew/  /products/homebrew/  301
+/homebrew   /products/homebrew/  301
+/homebrew/  /products/homebrew/  301
 /press/  /brand/  301
 
 # The old privacy policy PDF was replaced by the 24 September 2026 master policy (web only)
