@@ -32,7 +32,7 @@ const seriesSchema = {
 <Layout
   title="How-To-Use-AI.com Book Series, Published by RePass Cloud"
   exactTitle
-  description="RePass Cloud publishes How-To-Use-AI.com, a five-book series that takes readers from first use of AI to designing AI systems. Book 1 is out 29 October 2026."
+  description="RePass Cloud publishes How-To-Use-AI.com, a five-book series that takes readers from first use of AI to designing AI systems. Book 1 is out now on Kindle."
   ogImagePath={PUBLISHING_OG_IMAGE}
   ogImageAlt="How-To-Use-AI.com, Book 1: AI for Normal People, out 29 October 2026"
 >
@@ -50,7 +50,7 @@ const seriesSchema = {
           assumes only what the books before it taught.
         </p>
         <div class="actions">
-          <a class="btn pub-btn" href={`/publishing/${bookOne.slug}/`}>Pre-order {bookOne.title}</a>
+          <a class="btn pub-btn" href={`/publishing/${bookOne.slug}/`}>Get {bookOne.title}</a>
           <a class="btn btn-on-ink" href={SERIES.url} target="_blank" rel="noopener">how-to-use-ai.com ↗</a>
         </div>
       </div>
@@ -62,7 +62,7 @@ const seriesSchema = {
     <div class="wrap">
       <div class="sec-head">
         <h2>Read in order</h2>
-        <p>Book 1 is out on {formatReleaseDate(bookOne.releaseDate!)}. The later volumes are in development, and their plans may change.</p>
+        <p>Book 1 came out on {formatReleaseDate(bookOne.releaseDate!)}. The later volumes are in development, and their plans may change.</p>
       </div>
       <ol class="series">
         {books.map((b) => (

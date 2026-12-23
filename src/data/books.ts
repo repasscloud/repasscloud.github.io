@@ -106,8 +106,8 @@ export const books: Book[] = [
     descriptor: 'No technical skills required',
     accent: '#7C3AED',
     onAccent: '#FFFFFF',
-    status: 'preorder',
-    statusLabel: 'Out 29 October 2026',
+    status: 'available',
+    statusLabel: 'Out now on Kindle',
     releaseDate: '2026-10-29',
     cover: book01Cover,
     coverAlt:
@@ -126,7 +126,7 @@ export const books: Book[] = [
       'Tell real progress from hype',
     ],
     editions: [
-      { label: 'Kindle', format: 'EBook', availability: 'Pre-order now' },
+      { label: 'Kindle', format: 'EBook', availability: 'Available now' },
       { label: 'EPUB', format: 'EBook', isbn: '9781764994828', isbnDisplay: '978-1-7649948-2-8', availability: 'Direct from how-to-use-ai.com at release' },
       { label: 'PDF', format: 'EBook', isbn: '9781764994811', isbnDisplay: '978-1-7649948-1-1', availability: 'Direct from how-to-use-ai.com at release' },
       { label: 'Paperback', format: 'Paperback', isbn: '9781764994804', isbnDisplay: '978-1-7649948-0-4', availability: 'Coming soon' },
