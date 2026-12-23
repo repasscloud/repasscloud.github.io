@@ -17,9 +17,11 @@ import {
   MY_LITTLE_CRM_VERSION,
 } from '../../../consts';
 import { products } from '../../../data/products';
-import shotInteractions from '../../../assets/products/my-little-crm/phone-01-interactions.png';
-import shotFollowUps from '../../../assets/products/my-little-crm/phone-03-follow-ups.png';
-import shotHistory from '../../../assets/products/my-little-crm/phone-04-party-history.png';
+import shotInteractions from '../../../assets/products/my-little-crm/iphone-1-interactions.webp';
+import shotAdd from '../../../assets/products/my-little-crm/iphone-2-add-interaction.webp';
+import shotFollowUps from '../../../assets/products/my-little-crm/iphone-3-follow-ups.webp';
+import shotHistory from '../../../assets/products/my-little-crm/iphone-5-party-history.webp';
+import shotMac from '../../../assets/products/my-little-crm/mac-1-interactions.webp';
 
 const product = products.find((p) => p.slug === 'my-little-crm')!;
 
@@ -119,8 +121,10 @@ const breadcrumbSchema = {
           <a href="#download" class="btn btn-primary">Download</a>
           <a href={MY_LITTLE_CRM_DEMO_URL} class="btn btn-quiet" target="_blank" rel="noopener">Try the demo ↗</a>
           <a href={MY_LITTLE_CRM_GITHUB_URL} class="btn btn-quiet" target="_blank" rel="noopener">Source on GitHub ↗</a>
-          <AppStoreBadge href={MY_LITTLE_CRM_APP_STORE_URL} productName="My Little CRM" />
-          <GooglePlayBadge href={MY_LITTLE_CRM_PLAY_URL} productName="My Little CRM" />
+          <div class="store-badges">
+            <AppStoreBadge href={MY_LITTLE_CRM_APP_STORE_URL} productName="My Little CRM" />
+            <GooglePlayBadge href={MY_LITTLE_CRM_PLAY_URL} productName="My Little CRM" />
+          </div>
         </div>
         <dl class="facts">
           <div><dt>Version</dt><dd>{MY_LITTLE_CRM_VERSION}</dd></div>
@@ -178,12 +182,16 @@ const breadcrumbSchema = {
     <div class="wrap">
       <div class="sec-head">
         <h2>A look inside</h2>
-        <p>Phone screens, shown with fictional sample data.</p>
+        <p>Version 1.2.0 on a Mac and an iPhone, shown with fictional sample data.</p>
       </div>
+      <figure class="mlc-mac">
+        <Image src={shotMac} alt="My Little CRM on a Mac: the interactions list beside the full history of the selected company." widths={[640, 1200, 2400]} sizes="(max-width: 1200px) 94vw, 1120px" />
+        <figcaption>On a Mac, with the list and history side by side</figcaption>
+      </figure>
       <div class="mlc-shots">
         <figure>
-          <Image src={shotInteractions} alt="Interactions list, newest first, with an Add interaction button." widths={[300, 600]} sizes="(max-width: 700px) 70vw, 300px" />
-          <figcaption>Interactions, newest first</figcaption>
+          <Image src={shotAdd} alt="The New interaction form, with the company, what was discussed, the method and contact details, and an Attach files button." widths={[300, 600]} sizes="(max-width: 700px) 70vw, 300px" />
+          <figcaption>Add an interaction and attach files</figcaption>
         </figure>
         <figure>
           <Image src={shotFollowUps} alt="Follow-ups screen listing outstanding follow-ups with their due dates." widths={[300, 600]} sizes="(max-width: 700px) 70vw, 300px" />
@@ -313,14 +321,14 @@ const breadcrumbSchema = {
               <h3>iPhone and iPad</h3>
               <p>{MY_LITTLE_CRM_APP_STORE_VERSION}, for iOS and iPadOS 15 or later</p>
             </div>
-            <a class="go" href={MY_LITTLE_CRM_APP_STORE_URL} target="_blank" rel="noopener">App Store<span class="sr-only"> for iPhone and iPad</span> ↗</a>
+            <AppStoreBadge href={MY_LITTLE_CRM_APP_STORE_URL} productName="My Little CRM" height={40} />
           </li>
           <li>
             <div>
               <h3>Mac App Store</h3>
               <p>{MY_LITTLE_CRM_APP_STORE_VERSION}, for macOS 12 or later on Apple silicon</p>
             </div>
-            <a class="go" href={MY_LITTLE_CRM_APP_STORE_URL} target="_blank" rel="noopener">App Store<span class="sr-only"> for Mac</span> ↗</a>
+            <AppStoreBadge href={MY_LITTLE_CRM_APP_STORE_URL} productName="My Little CRM" height={40} mac />
           </li>
           {downloads.map((d) => (
             <li>
@@ -375,10 +383,10 @@ flutter run -d macos   <span class="dim"># or ios, android, windows, linux</span
   .mlc-phone {
     justify-self: center;
     width: 100%;
-    max-width: 320px;
+    max-width: 290px;
     margin: 0;
-    padding: 10px;
-    border-radius: 34px;
+    padding: 9px;
+    border-radius: 42px;
     background: var(--ink);
     box-shadow: 0 24px 60px -24px rgb(24 20 31 / 0.45);
   }
@@ -391,7 +399,7 @@ flutter run -d macos   <span class="dim"># or ios, android, windows, linux</span
   }
 
   .mlc-phone img {
-    border-radius: 26px;
+    border-radius: 34px;
   }
 
   .checks {
@@ -432,6 +440,24 @@ flutter run -d macos   <span class="dim"># or ios, android, windows, linux</span
 
   .mlc-demo-note {
     margin-top: 18px;
+  }
+
+  .mlc-mac {
+    margin: 0 0 48px;
+  }
+
+  .mlc-mac img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .mlc-mac figcaption {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
   }
 
   .mlc-shots {

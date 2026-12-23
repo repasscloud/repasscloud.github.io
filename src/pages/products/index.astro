@@ -70,8 +70,12 @@ const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
               {p.githubUrl && (
                 <a class="btn btn-quiet" href={p.githubUrl} target="_blank" rel="noopener">Source on GitHub ↗</a>
               )}
-              {p.appStoreUrl && <AppStoreBadge href={p.appStoreUrl} productName={p.name} />}
-              {p.googlePlayUrl && <GooglePlayBadge href={p.googlePlayUrl} productName={p.name} />}
+              {(p.appStoreUrl || p.googlePlayUrl) && (
+                <div class="product-badges">
+                  {p.appStoreUrl && <AppStoreBadge href={p.appStoreUrl} productName={p.name} height={40} />}
+                  {p.googlePlayUrl && <GooglePlayBadge href={p.googlePlayUrl} productName={p.name} height={40} />}
+                </div>
+              )}
             </div>
           </article>
         ))}
@@ -153,7 +157,13 @@ const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
     display: flex;
     flex-direction: column;
     gap: 10px;
-    min-width: 220px;
+    min-width: 265px;
+  }
+
+  .product-badges {
+    display: flex;
+    flex-basis: 100%;
+    gap: 10px;
   }
 
   @media (max-width: 860px) {
