@@ -106,7 +106,7 @@ export const products: Product[] = [
     name: 'frk',
     tagline: 'One release process for every Flutter app: checked, signed and verified builds, run from your own machine.',
     description:
-      'frk (Flutter Release Kit) is a free, open-source command-line tool that builds, deploys and releases Flutter apps the same way in every app. It checks the version, opens the signing key, runs your tests, verifies every Android build and writes a release record, all offline. Release support for iOS, macOS and Windows, and publishing to the stores, are in progress.',
+      'frk (Flutter Release Kit) is a free, open-source command-line tool that builds, deploys and releases Flutter apps the same way in every app. It checks the version, opens the signing key, runs your tests, verifies every Android build and writes a release record, then publishes to Google Play when you ask it to. Signed releases for iOS, macOS and Windows, and App Store uploads, are in progress.',
     status: 'active',
     statusLabel: 'Active product · open source',
     destination: 'internal',

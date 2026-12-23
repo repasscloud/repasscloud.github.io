@@ -56,12 +56,14 @@ export const CURSEDELETE_VERSION = 'v2.0.0';
 export const FRK_GITHUB_URL = 'https://github.com/repasscloud/flutter-release-kit';
 export const FRK_PUBDEV_URL = 'https://pub.dev/packages/flutter_release_kit';
 export const FRK_DOCS_URL = `${FRK_GITHUB_URL}/blob/main/doc/RELEASING.md`;
+export const FRK_PUBLISHING_URL = `${FRK_GITHUB_URL}/blob/main/doc/publishing.md`;
+export const FRK_RELEASES_URL = `${FRK_GITHUB_URL}/releases`;
 export const FRK_CHANGELOG_URL =
   'https://raw.githubusercontent.com/repasscloud/flutter-release-kit/refs/heads/main/CHANGELOG.md';
 export const FRK_ICON = '/img/frk-icon.png';
 export const FRK_OG_IMAGE = '/img/og-frk.png';
-// Update by hand when a new version is published to pub.dev.
-export const FRK_VERSION = 'v0.2.0';
+// Update by hand once a version is on pub.dev, GitHub Releases and the Homebrew tap.
+export const FRK_VERSION = 'v0.3.0';
 
 // TeleCue: free, MIT-licensed teleprompter for Mac, iPhone and iPad. The icon
 // (public/img/telecue/telecue-icon.svg) comes from the repo's res/ folder;
