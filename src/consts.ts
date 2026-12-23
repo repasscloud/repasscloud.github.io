@@ -98,7 +98,7 @@ export const MY_LITTLE_CRM_OG_IMAGE = '/img/og-my-little-crm.png';
 // Update by hand on release, with the matching download file names on
 // /products/my-little-crm/ (they follow my-little-crm-<version>-<platform>).
 // This is the latest GitHub release; the App Store can be ahead of it.
-export const MY_LITTLE_CRM_VERSION = 'v1.1.1';
+export const MY_LITTLE_CRM_VERSION = 'v1.2.0';
 export const MY_LITTLE_CRM_APP_STORE_VERSION = 'v1.2.0';
 
 // Health Journal: free, offline medication and symptom journal (Android first,
