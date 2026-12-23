@@ -1,27 +1,25 @@
 ---
-// Official "Get it on Google Play" badge (served locally from public/), per
-// Google's badge guidelines: unmodified artwork, which includes its own
-// transparent clear space, 41 px on every side of 646x250 (the negative margin below cancels it).
+// "Get it on Google Play" badge (served locally from public/): Google's official
+// artwork as a vector, in the colours of its web badge. The file has no built-in
+// clear space, so `height` is the visible height, as in AppStoreBadge.
 interface Props {
   href: string;
   /** Used in the accessible name, e.g. "Get My Little CRM on Google Play". */
   productName: string;
-  /** Rendered image height in px, padding included. */
+  /** Rendered badge height in px. The default matches AppStoreBadge and .btn. */
   height?: number;
 }
 
-const { href, productName, height = 66 } = Astro.props;
-const width = Math.round((646 / 250) * height);
+const { href, productName, height = 48 } = Astro.props;
+const width = Math.round((180 / 53.333) * height);
 ---
 
 <a class="play-badge" href={href} target="_blank" rel="noopener">
   <img
-    src="/images/badges/google-play-badge-en.png"
+    src="/images/badges/google-play-badge-en.svg"
     alt={`Get ${productName} on Google Play`}
     width={width}
     height={height}
-    loading="lazy"
-    decoding="async"
   />
 </a>
 
@@ -30,8 +28,6 @@ const width = Math.round((646 / 250) * height);
     display: inline-block;
     align-self: flex-start;
     line-height: 0;
-    /* Pull the badge's built-in clear space back so it lines up with buttons. */
-    margin: -11px;
     border-radius: 8px;
   }
 

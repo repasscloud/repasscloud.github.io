@@ -12,6 +12,8 @@ import {
   HEALTH_JOURNAL_ICON,
   HEALTH_JOURNAL_PLAY_URL,
   HEALTH_JOURNAL_VERSION,
+  MY_LITTLE_CRM_APP_STORE_URL,
+  MY_LITTLE_CRM_APP_STORE_VERSION,
   MY_LITTLE_CRM_CHANGELOG_URL,
   MY_LITTLE_CRM_DEMO_URL,
   MY_LITTLE_CRM_GITHUB_URL,
@@ -23,6 +25,11 @@ import {
   ORBIT_GUARD_ICON,
   ORBIT_GUARD_PLAY_URL,
   ORBIT_GUARD_VERSION,
+  TELECUE_APP_STORE_URL,
+  TELECUE_CHANGELOG_URL,
+  TELECUE_GITHUB_URL,
+  TELECUE_ICON,
+  TELECUE_VERSION,
 } from '../consts';
 
 export type ProductStatus = 'active' | 'preview';
@@ -72,11 +79,34 @@ export interface Product {
 
 export const products: Product[] = [
   {
+    slug: 'telecue',
+    name: 'TeleCue',
+    tagline: 'A free teleprompter for Mac, iPhone and iPad that scrolls your script at your speaking pace.',
+    description:
+      'TeleCue turns a text or Markdown script into a smooth prompt for videos, podcasts, presentations and calls. On a Mac the prompter floats above your other apps; on iPhone and iPad it fills the screen. It is open source, with no account, ads or tracking, and your scripts stay on your device.' +
+      (TELECUE_APP_STORE_URL ? '' : ' The Mac app is available now; iPhone and iPad are coming soon to the App Store.'),
+    status: 'active',
+    statusLabel: 'Active product · open source',
+    destination: 'internal',
+    href: '/products/telecue/',
+    githubUrl: TELECUE_GITHUB_URL,
+    ...(TELECUE_APP_STORE_URL ? { appStoreUrl: TELECUE_APP_STORE_URL } : {}),
+    monogram: 'TC',
+    colour: '#0b1220',
+    kind: 'Teleprompter app',
+    iconImage: TELECUE_ICON,
+    version: TELECUE_VERSION,
+    changelogUrl: TELECUE_CHANGELOG_URL,
+    releaseNotesHref: '/products/telecue/release-notes/',
+    tags: ['Swift', 'SwiftUI', 'macOS', 'iOS', 'iPadOS', 'Offline'],
+    showOnHomepage: true,
+  },
+  {
     slug: 'frk',
     name: 'frk',
     tagline: 'One release process for every Flutter app: checked, signed and verified builds, run from your own machine.',
     description:
-      'frk (Flutter Release Kit) is a free, open-source command-line tool that builds, deploys and releases Flutter apps the same way in every app. It checks the version, opens the signing key, runs your tests, verifies every Android build and writes a release record, all offline. Release support for iOS, macOS and Windows, and publishing to the stores, are in progress.',
+      'frk (Flutter Release Kit) is a free, open-source command-line tool that builds, deploys and releases Flutter apps the same way in every app. It checks the version, opens the signing key, runs your tests, verifies every Android build and writes a release record, then publishes to Google Play when you ask it to. Signed releases for iOS, macOS and Windows, and App Store uploads, are in progress.',
     status: 'active',
     statusLabel: 'Active product · open source',
     destination: 'internal',
@@ -104,15 +134,16 @@ export const products: Product[] = [
     href: '/products/my-little-crm/',
     githubUrl: MY_LITTLE_CRM_GITHUB_URL,
     demoUrl: MY_LITTLE_CRM_DEMO_URL,
+    appStoreUrl: MY_LITTLE_CRM_APP_STORE_URL,
     googlePlayUrl: MY_LITTLE_CRM_PLAY_URL,
     monogram: 'ML',
     colour: '#18141f',
     kind: 'Personal app',
     iconImage: MY_LITTLE_CRM_ICON,
-    version: MY_LITTLE_CRM_VERSION,
+    version: MY_LITTLE_CRM_APP_STORE_VERSION,
     changelogUrl: MY_LITTLE_CRM_CHANGELOG_URL,
     releaseNotesHref: '/products/my-little-crm/release-notes/',
-    tags: ['Flutter', 'Android', 'macOS', 'Windows', 'Offline'],
+    tags: ['Flutter', 'iOS', 'iPadOS', 'Android', 'macOS', 'Windows', 'Offline'],
     showOnHomepage: false,
   },
   {

@@ -7,6 +7,8 @@ import {
   FRK_ICON,
   FRK_OG_IMAGE,
   FRK_PUBDEV_URL,
+  FRK_PUBLISHING_URL,
+  FRK_RELEASES_URL,
   FRK_VERSION,
 } from '../../../consts';
 import { products } from '../../../data/products';
@@ -18,15 +20,15 @@ const issue = (n: number) => `${FRK_GITHUB_URL}/issues/${n}`;
 // Everything here is verifiable from the flutter-release-kit README, CHANGELOG
 // and doc/ on main. Keep "in progress" items out of the shipped lists.
 const features = [
-  { title: 'Set up once', desc: 'frk init writes release.yaml from your app: its name, platform folders, Android application ID and changelog style. frk doctor checks the tools, the config, the signing key and its expiry, and file permissions.' },
-  { title: 'One key per app', desc: 'frk keys init android creates an upload key for this app, outside the repository, with folders 700 and files 600. You can register an existing key instead.' },
+  { title: 'Set up once', desc: 'frk init writes release.yaml from your app: its name, platform folders, Android application ID and changelog style. frk doctor checks the tools, including Xcode, CocoaPods and the Android SDK licence, the signing key and its expiry, and names the command that fixes each problem.' },
+  { title: 'One key per app', desc: 'frk keys init android creates an upload key for this app in ~/.config/frk/, outside the repository and private to you. Or register an existing key. frk keys status lists every key, certificate and profile there with its expiry.' },
   { title: 'Versions that only go up', desc: 'A release must be higher than the last vX.Y.Z tag, and the build number rises on every build, so a store never sees the same one twice. patch, minor and major work out the next version for you.' },
   { title: 'Checked before it builds', desc: 'A release starts from a clean release branch, needs a changelog section if you ask for one, opens the signing key, and runs flutter analyze and flutter test.' },
   { title: 'Verified after it builds', desc: 'Every .aab and .apk is checked for its signer and application ID before the release is tagged. A debug-signed build, or one signed by another key, is rejected.' },
   { title: 'A record of every release', desc: 'dist/vX.Y.Z/ holds the artefacts, SHA256SUMS, a release record and a JSON manifest. frk verify re-checks the folder before you upload it.' },
   { title: 'Nothing left half done', desc: 'Any failure, or Ctrl+C, undoes the version commit and removes dist; nothing is tagged. frk release --abort cleans up after a release that was killed outright.' },
   { title: 'Day-to-day builds', desc: 'frk devices lists phones, emulators and simulators. frk run boots one and runs with hot reload, and frk build --deploy installs and launches a quick build.' },
-  { title: 'Secrets stay secret', desc: 'Passwords reach keytool, Gradle and bundletool through environment variables or private temporary files. They never appear on a command line, in the output or in a release record.' },
+  { title: 'Secrets stay secret', desc: 'frk secrets keeps passwords in the macOS keychain or the Linux Secret Service. They reach keytool, Gradle and bundletool through environment variables or private temporary files, and never appear on a command line, in the output or in a release record.' },
 ];
 
 const releaseSteps = [
@@ -40,6 +42,13 @@ const releaseSteps = [
   'Verify each Android build’s signer and application ID.',
   'Write dist/vX.Y.Z/ with checksums, a release record and a manifest.',
   'Tag vX.Y.Z. Pushing is left to you.',
+];
+
+const publishing = [
+  { title: 'Upload to a track', desc: 'frk publish google upload sends the bundle once frk verify passes, then checks its SHA-256 and version code against what Google received. Running it again never sends the same version twice.' },
+  { title: 'Promote and roll out', desc: 'Move a tested release between tracks, then raise, halt, resume or complete a staged rollout. frk reads the track back afterwards and reports any difference.' },
+  { title: 'Store listing as files', desc: 'Pull titles, descriptions and release notes into store/, see what changed, and apply only the changes.' },
+  { title: 'Know what’s missing', desc: 'frk publish google check lists what Google Play still needs, including the Play Console tasks its API can’t do.' },
 ];
 
 const targets = [
@@ -59,11 +68,12 @@ const softwareSchema = {
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'macOS, Linux, Windows',
   softwareVersion: versionNumber,
+  isAccessibleForFree: true,
   description:
-    'frk is a free, open-source command-line tool that builds, deploys and releases Flutter apps the same way in every app, with version checks, verified Android signing and per-app keys kept out of the repository.',
+    'frk is a free, open-source command-line tool that builds, deploys and releases Flutter apps the same way in every app, with version checks, verified Android signing, per-app keys kept out of the repository, and Google Play publishing on request.',
   url: 'https://repasscloud.com/products/frk/',
   image: new URL(FRK_ICON, 'https://repasscloud.com').href,
-  downloadUrl: FRK_PUBDEV_URL,
+  downloadUrl: [FRK_PUBDEV_URL, FRK_RELEASES_URL],
   codeRepository: FRK_GITHUB_URL,
   releaseNotes: 'https://repasscloud.com/products/frk/release-notes/',
   license: 'https://opensource.org/license/mit',
@@ -110,13 +120,14 @@ const breadcrumbSchema = {
         <p class="lead">
           frk builds, deploys and releases Flutter apps, the same way in every app. It runs on your own
           machine: no CI service, no cloud account, no telemetry. Building and releasing are offline;
-          getting a release into a store is a separate step you ask for.
+          publishing to Google Play is a separate step you ask for.
         </p>
         <div class="actions">
           <a href="#install" class="btn btn-primary">Install {FRK_VERSION}</a>
           <a href={FRK_GITHUB_URL} class="btn btn-quiet" target="_blank" rel="noopener">Source on GitHub ↗</a>
           <a href={FRK_PUBDEV_URL} class="btn btn-quiet" target="_blank" rel="noopener">pub.dev ↗</a>
         </div>
+        <pre class="terminal frk-brew"><code>brew install repasscloud/tap/frk</code></pre>
         <dl class="facts">
           <div><dt>Version</dt><dd>{FRK_VERSION}</dd></div>
           <div><dt>Runs on</dt><dd>macOS, Linux and Windows</dd></div>
@@ -219,7 +230,32 @@ Nothing has been pushed. Next:
     </div>
   </section>
 
-  <section class="section band">
+  <section class="section band" id="google-play">
+    <div class="wrap split-wide">
+      <div>
+        <h2 style="margin-bottom:20px">Publish to Google Play</h2>
+        <p class="muted">
+          New in v0.3.0. <code>frk publish google</code> takes a verified release to the store, from your own
+          machine, with your own Play service account.
+        </p>
+        <p class="muted">
+          Every change can be previewed with <code>--dry-run</code>. Production needs the application ID
+          typed, or <code>--confirm-production</code>. The{' '}
+          <a href={FRK_PUBLISHING_URL} target="_blank" rel="noopener">publishing guide ↗</a> covers setup.
+        </p>
+        <pre class="terminal"><code>frk publish google auth validate
+frk publish google check
+frk publish google upload --dry-run</code></pre>
+      </div>
+      <dl class="caps">
+        {publishing.map((item) => (
+          <div><dt>{item.title}</dt><dd>{item.desc}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <div class="sec-head">
         <h2>Platform support</h2>
@@ -250,7 +286,8 @@ Nothing has been pushed. Next:
         frk itself runs on macOS, Linux and Windows. Flutter can’t
         cross-compile desktop or Apple targets, so each host builds its own: a Mac builds Android, web,
         iOS and macOS; Linux builds Android, web and Linux; Windows builds Android, web and Windows. frk
-        says so instead of silently skipping a target.
+        says so instead of silently skipping a target. On Windows, the release flow hasn’t been tested end to
+        end yet.
       </p>
     </div>
   </section>
@@ -266,8 +303,7 @@ Nothing has been pushed. Next:
       </div>
       <ul class="checks frk-roadmap">
         <li><strong>Signed releases for iOS, macOS and Windows.</strong> The same checks, verification and records that Android releases get today.</li>
-        <li><strong>Publishing to the stores.</strong> A separate, explicit <code>frk publish</code> step, Google Play first and then App Store Connect. Every write can be previewed with <code>--dry-run</code>, and production asks a second time.</li>
-        <li><strong>A readier <code>frk doctor</code>.</strong> Checks that Xcode, CocoaPods and the Android SDK licence are ready before a build, each with the command that fixes it.</li>
+        <li><strong>App Store Connect.</strong> Uploads are planned for v0.4.0. Today, <code>frk publish apple auth validate</code> checks that your API key works.</li>
         <li><strong>The same principles.</strong> Building and releasing stay offline, frk still never pushes git, and there is still no account or telemetry.</li>
       </ul>
     </div>
@@ -278,22 +314,40 @@ Nothing has been pushed. Next:
       <div>
         <h2 style="margin-bottom:20px">Install</h2>
         <p class="muted">
-          frk is a Dart package on <a href={FRK_PUBDEV_URL} target="_blank" rel="noopener">pub.dev ↗</a>.
-          Make sure <code>~/.pub-cache/bin</code> is on your <code>PATH</code> (Dart prints the line to add),
-          then run <code>frk --help</code>.
+          {FRK_VERSION} is on Homebrew, pub.dev and GitHub. Once it’s installed, run <code>frk --help</code>.
         </p>
+        <h3 style="margin:28px 0 10px;font-size:1.08rem">Homebrew, on a Mac with Apple silicon</h3>
+        <pre class="terminal"><code>brew install repasscloud/tap/frk</code></pre>
+        <p class="small muted" style="margin-top:10px">
+          Needs macOS 14 or later. It’s signed and notarised, and doesn’t need the Dart SDK.{' '}
+          <a href="/products/homebrew/">All our Homebrew packages</a>.
+        </p>
+        <h3 style="margin:28px 0 10px;font-size:1.08rem">pub.dev, on Windows, Linux or any Mac</h3>
         <pre class="terminal"><code>dart pub global activate flutter_release_kit</code></pre>
+        <p class="small muted" style="margin-top:10px">
+          Make sure Dart’s <code>pub-cache/bin</code> folder is on your <code>PATH</code>; Dart prints the line
+          to add. See the <a href={FRK_PUBDEV_URL} target="_blank" rel="noopener">package on pub.dev ↗</a>.
+        </p>
+        <h3 style="margin:28px 0 10px;font-size:1.08rem">Direct download</h3>
+        <p class="muted">
+          <a href={`${FRK_RELEASES_URL}/tag/${FRK_VERSION}`} target="_blank" rel="noopener">GitHub Releases ↗</a>{' '}
+          has a DMG for Apple silicon Macs and Linux builds for x86_64 and arm64, with SHA-256 checksums.
+        </p>
         <h3 style="margin:28px 0 10px;font-size:1.08rem">You also need</h3>
         <ul class="checks">
           <li>Flutter</li>
           <li>A JDK 17 or later, for <code>keytool</code></li>
           <li>For Android: Android SDK build-tools and platform-tools</li>
-          <li>For iOS and macOS: Xcode</li>
+          <li>For iOS and macOS: Xcode, and CocoaPods if the app has a Podfile</li>
+          <li>For <code>frk install</code>: bundletool</li>
         </ul>
         <p class="small muted">
-          frk is free and open source under the MIT licence. The
+          frk is free and open source under the MIT licence. The{' '}
           <a href={FRK_DOCS_URL} target="_blank" rel="noopener">full guide ↗</a> covers machine setup, key
-          backups and Google Play step by step.
+          backups and Google Play step by step. Setup guides:{' '}
+          <a href={`${FRK_GITHUB_URL}/blob/main/doc/setup/macos.md`} target="_blank" rel="noopener">macOS ↗</a>,{' '}
+          <a href={`${FRK_GITHUB_URL}/blob/main/doc/setup/linux.md`} target="_blank" rel="noopener">Linux ↗</a> and{' '}
+          <a href={`${FRK_GITHUB_URL}/blob/main/doc/setup/windows.md`} target="_blank" rel="noopener">Windows ↗</a>.
         </p>
       </div>
       <div>
@@ -313,6 +367,15 @@ git push origin main v1.0.0</code></pre>
 frk run "iPhone 17"
 frk build --deploy "Pixel 9"
 frk install v1.0.0 "Pixel 9"</code></pre>
+        <h3 style="margin:28px 0 12px">Upgrading from v0.2</h3>
+        <p class="muted">
+          Upgrading doesn’t change your keys or settings, and v0.2 setups keep working.{' '}
+          <code>frk migrate</code> copies them into the new store and checks every copy. It never deletes a
+          keystore.
+        </p>
+        <pre class="terminal"><code>brew upgrade frk        <span class="dim"># if you installed with Homebrew</span>
+dart pub global activate flutter_release_kit   <span class="dim"># if you used pub.dev</span>
+frk migrate</code></pre>
       </div>
     </div>
   </section>
@@ -368,8 +431,20 @@ frk install v1.0.0 "Pixel 9"</code></pre>
     height: auto;
   }
 
+  /* Let long terminal lines scroll inside their panel on small screens. */
+  #install .split-wide > *,
+  #google-play .split-wide > * {
+    min-width: 0;
+  }
+
   .frk-release {
     align-items: start;
+  }
+
+  .frk-brew {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 16px;
   }
 
   .frk-steps {
@@ -411,6 +486,17 @@ frk install v1.0.0 "Pixel 9"</code></pre>
 
   .frk-roadmap li::before {
     border-color: currentColor;
+  }
+
+  .frk-roadmap code {
+    background: rgb(255 255 255 / 0.12);
+    border-color: transparent;
+    color: var(--on-ink);
+  }
+
+  p code,
+  li code {
+    white-space: nowrap;
   }
 
   .frk-roadmap strong {

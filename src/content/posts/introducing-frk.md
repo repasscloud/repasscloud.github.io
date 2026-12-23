@@ -2,6 +2,7 @@
 title: "Introducing frk: Repeatable Releases for Flutter Apps"
 description: "frk is a free, open-source command-line tool that builds, signs, verifies and releases Flutter apps the same way in every app, from your own machine."
 pubDate: 2026-12-19
+updatedDate: 2026-12-24
 heroImage: "../../assets/products/frk/frk-social-preview.png"
 tags:
   - "flutter"
@@ -9,6 +10,8 @@ tags:
   - "release engineering"
   - "open source"
 ---
+
+*Update, 24 December 2026: version 0.3.0 is out, with Google Play publishing and a Homebrew install. [Read what's new](/news/frk-0-3-0-google-play-homebrew/).*
 
 Today we're introducing **frk**, short for Flutter Release Kit. It's a command-line tool that builds, deploys and releases Flutter apps, the same way in every app. It's free, it's open source under the MIT licence, and version 0.2.0 is [on pub.dev ↗](https://pub.dev/packages/flutter_release_kit) now.
 

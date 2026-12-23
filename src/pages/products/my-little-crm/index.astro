@@ -2,8 +2,11 @@
 import { Image } from 'astro:assets';
 import Layout from '../../../layouts/Layout.astro';
 import ReleaseNotesSummary from '../../../components/ReleaseNotesSummary.astro';
+import AppStoreBadge from '../../../components/AppStoreBadge.astro';
 import GooglePlayBadge from '../../../components/GooglePlayBadge.astro';
 import {
+  MY_LITTLE_CRM_APP_STORE_URL,
+  MY_LITTLE_CRM_APP_STORE_VERSION,
   MY_LITTLE_CRM_DEMO_URL,
   MY_LITTLE_CRM_GITHUB_URL,
   MY_LITTLE_CRM_ICON,
@@ -12,11 +15,15 @@ import {
   MY_LITTLE_CRM_PLAY_URL,
   MY_LITTLE_CRM_RELEASES_URL,
   MY_LITTLE_CRM_VERSION,
+  MY_LITTLE_CRM_VIDEO_URL,
 } from '../../../consts';
 import { products } from '../../../data/products';
-import shotInteractions from '../../../assets/products/my-little-crm/phone-01-interactions.png';
-import shotFollowUps from '../../../assets/products/my-little-crm/phone-03-follow-ups.png';
-import shotHistory from '../../../assets/products/my-little-crm/phone-04-party-history.png';
+import shotInteractions from '../../../assets/products/my-little-crm/iphone-1-interactions.webp';
+import shotAdd from '../../../assets/products/my-little-crm/iphone-2-add-interaction.webp';
+import shotFollowUps from '../../../assets/products/my-little-crm/iphone-3-follow-ups.webp';
+import shotHistory from '../../../assets/products/my-little-crm/iphone-5-party-history.webp';
+import videoThumb from '../../../assets/products/my-little-crm/video-thumbnail.webp';
+import shotMac from '../../../assets/products/my-little-crm/mac-1-interactions.webp';
 
 const product = products.find((p) => p.slug === 'my-little-crm')!;
 
@@ -25,19 +32,20 @@ const versionNumber = MY_LITTLE_CRM_VERSION.replace(/^v/, '');
 const releaseBase = `${MY_LITTLE_CRM_RELEASES_URL}/download/${MY_LITTLE_CRM_VERSION}`;
 const downloads = [
   { platform: 'Android', file: `my-little-crm-${versionNumber}-android.apk`, note: 'APK for phones and tablets' },
-  { platform: 'macOS', file: `my-little-crm-${versionNumber}-macos.zip`, note: 'App bundle in a zip archive' },
-  { platform: 'Windows', file: `my-little-crm-${versionNumber}-windows-x64.zip`, note: 'x64, in a zip archive' },
+  { platform: 'macOS', file: `my-little-crm-${versionNumber}-macos.dmg`, note: 'DMG for macOS 12 or later on Apple silicon' },
+  { platform: 'Windows', file: `my-little-crm-${versionNumber}-windows-x64-setup.exe`, note: 'x64 installer' },
+  { platform: 'Windows, without installing', file: `my-little-crm-${versionNumber}-windows-x64.zip`, note: 'x64, in a zip archive' },
 ];
 
 const demoHost = new URL(MY_LITTLE_CRM_DEMO_URL).host;
 
 const platforms = [
   { name: 'Web', status: 'Live demo', detail: `Runs in your browser at ${demoHost} with sample data. Always the latest published version; nothing you enter is saved.` },
-  { name: 'Android', status: 'Release build', detail: 'APK attached to each GitHub release. Automatic cloud backup and device-transfer extraction of app data are turned off.' },
-  { name: 'macOS', status: 'Release build', detail: 'Zipped app bundle attached to each GitHub release. Integration-tested in CI.' },
-  { name: 'Windows', status: 'Release build', detail: 'Zipped x64 build attached to each GitHub release.' },
+  { name: 'iPhone and iPad', status: 'App Store', detail: 'Needs iOS or iPadOS 15 or later.' },
+  { name: 'Android', status: 'Google Play', detail: 'Also an APK attached to each GitHub release. Automatic cloud backup and device-transfer extraction of app data are turned off.' },
+  { name: 'macOS', status: 'Mac App Store', detail: 'Needs macOS 12 or later and a Mac with Apple silicon. Also a DMG, signed and notarised by Apple, attached to each GitHub release.' },
+  { name: 'Windows', status: 'Release build', detail: 'x64 installer and zip attached to each GitHub release. Follow-up reminders aren’t available on Windows.' },
   { name: 'Linux', status: 'Build from source', detail: 'Desktop GTK build. Integration-tested in CI; no release build yet.' },
-  { name: 'iOS', status: 'Build from source', detail: 'Builds with Xcode on macOS; no release build yet.' },
 ];
 
 const features = [
@@ -56,13 +64,14 @@ const softwareSchema = {
   '@type': 'SoftwareApplication',
   name: 'My Little CRM',
   applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Android, macOS, Windows',
-  softwareVersion: versionNumber,
+  operatingSystem: 'iOS, iPadOS, macOS, Android, Windows',
+  softwareVersion: MY_LITTLE_CRM_APP_STORE_VERSION.replace(/^v/, ''),
+  isAccessibleForFree: true,
   description:
     'My Little CRM is a private, offline-first ledger of your personal communications: who you spoke with, what was said, and what they promised. No account and no network connection needed.',
   url: 'https://repasscloud.com/products/my-little-crm/',
   image: new URL(MY_LITTLE_CRM_ICON, 'https://repasscloud.com').href,
-  downloadUrl: MY_LITTLE_CRM_RELEASES_URL,
+  downloadUrl: [MY_LITTLE_CRM_APP_STORE_URL, MY_LITTLE_CRM_PLAY_URL, MY_LITTLE_CRM_RELEASES_URL],
   releaseNotes: 'https://repasscloud.com/products/my-little-crm/release-notes/',
   license: 'https://opensource.org/license/mit',
   author: {
@@ -111,14 +120,17 @@ const breadcrumbSchema = {
           connection, and your records stay on your device.
         </p>
         <div class="actions">
-          <a href="#download" class="btn btn-primary">Download {MY_LITTLE_CRM_VERSION}</a>
+          <a href="#download" class="btn btn-primary">Download</a>
           <a href={MY_LITTLE_CRM_DEMO_URL} class="btn btn-quiet" target="_blank" rel="noopener">Try the demo ↗</a>
           <a href={MY_LITTLE_CRM_GITHUB_URL} class="btn btn-quiet" target="_blank" rel="noopener">Source on GitHub ↗</a>
-          <GooglePlayBadge href={MY_LITTLE_CRM_PLAY_URL} productName="My Little CRM" />
+          <div class="store-badges">
+            <AppStoreBadge href={MY_LITTLE_CRM_APP_STORE_URL} productName="My Little CRM" />
+            <GooglePlayBadge href={MY_LITTLE_CRM_PLAY_URL} productName="My Little CRM" />
+          </div>
         </div>
         <dl class="facts">
           <div><dt>Version</dt><dd>{MY_LITTLE_CRM_VERSION}</dd></div>
-          <div><dt>Platforms</dt><dd>Android, macOS, Windows, plus a web demo</dd></div>
+          <div><dt>Platforms</dt><dd>iPhone, iPad, Mac, Android and Windows, plus a web demo</dd></div>
           <div><dt>Price</dt><dd>Free, MIT licence</dd></div>
           <div><dt>Changes</dt><dd><a href="/products/my-little-crm/release-notes/">Release notes</a></dd></div>
         </dl>
@@ -172,12 +184,23 @@ const breadcrumbSchema = {
     <div class="wrap">
       <div class="sec-head">
         <h2>A look inside</h2>
-        <p>Phone screens, shown with fictional sample data.</p>
+        <p>Version 1.2.0 on a Mac and an iPhone, shown with fictional sample data.</p>
       </div>
+      <a class="mlc-video" href={MY_LITTLE_CRM_VIDEO_URL} target="_blank" rel="noopener">
+        <span class="mlc-video-img">
+          <Image src={videoThumb} alt="My Little CRM: your private record of every conversation that matters." widths={[480, 800, 1280]} sizes="(max-width: 900px) 94vw, 720px" />
+          <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#18141F" /><path d="M29 23v26l21-13z" fill="#fff" /></svg>
+        </span>
+        <span class="mlc-video-text">Watch the one-minute tour on YouTube ↗</span>
+      </a>
+      <figure class="mlc-mac">
+        <Image src={shotMac} alt="My Little CRM on a Mac: the interactions list beside the full history of the selected company." widths={[640, 1200, 2400]} sizes="(max-width: 1200px) 94vw, 1120px" />
+        <figcaption>On a Mac, with the list and history side by side</figcaption>
+      </figure>
       <div class="mlc-shots">
         <figure>
-          <Image src={shotInteractions} alt="Interactions list, newest first, with an Add interaction button." widths={[300, 600]} sizes="(max-width: 700px) 70vw, 300px" />
-          <figcaption>Interactions, newest first</figcaption>
+          <Image src={shotAdd} alt="The New interaction form, with the company, what was discussed, the method and contact details, and an Attach files button." widths={[300, 600]} sizes="(max-width: 700px) 70vw, 300px" />
+          <figcaption>Add an interaction and attach files</figcaption>
         </figure>
         <figure>
           <Image src={shotFollowUps} alt="Follow-ups screen listing outstanding follow-ups with their due dates." widths={[300, 600]} sizes="(max-width: 700px) 70vw, 300px" />
@@ -239,8 +262,11 @@ const breadcrumbSchema = {
           Keep them somewhere you trust. If you save one to a cloud folder, that provider holds a copy.
         </p>
         <p class="muted">
-          Not included yet: an app PIN or biometrics, encrypted backup and restore, notifications, calendar
-          export, attachments and cloud sync. App-level database encryption is planned for a later security
+          File attachments, follow-up reminders, and backup and restore are new in v1.2.0. Reminders work on
+          iPhone, iPad, Mac and Android. Backup files aren’t encrypted either.
+        </p>
+        <p class="muted">
+          Not included yet: an app PIN or biometrics, encrypted backups, calendar export and cloud sync. App-level database encryption is planned for a later security
           release; until then your device’s own security protects the local database.
         </p>
         <p class="muted">
@@ -252,7 +278,7 @@ const breadcrumbSchema = {
 
   <section class="section">
     <div class="wrap">
-      <div class="sec-head"><h2>Platform support</h2><p>One Flutter codebase, with release builds published for three platforms so far and a web demo.</p></div>
+      <div class="sec-head"><h2>Platform support</h2><p>One Flutter codebase, on the App Store, Google Play and Windows, with a web demo.</p></div>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr><th scope="col">Platform</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
@@ -271,8 +297,12 @@ const breadcrumbSchema = {
       <div>
         <h2 style="margin-bottom:20px">Download</h2>
         <p class="muted">
-          {MY_LITTLE_CRM_VERSION} builds are published on GitHub, each with a SHA-256 checksum file. My Little
-          CRM is free and open source under the{' '}
+          One App Store listing covers iPhone, iPad and Mac: open it on the device you want the app on. The
+          Android, Mac and Windows files here are {MY_LITTLE_CRM_VERSION} from GitHub, each with a SHA-256
+          checksum file.
+        </p>
+        <p class="muted">
+          My Little CRM is free and open source under the{' '}
           <a href={MY_LITTLE_CRM_LICENSE_URL} target="_blank" rel="noopener">MIT licence ↗</a>. Use of the app is
           also covered by the <a href="/legal/my-little-crm-terms/">My Little CRM terms of service</a> and{' '}
           <a href="/legal/my-little-crm-privacy/">privacy policy</a>.
@@ -287,14 +317,33 @@ const breadcrumbSchema = {
           <li>When asked, allow your browser or file manager to install unknown apps.</li>
           <li>Open the file and tap <strong>Install</strong>. Play Protect may warn about an unknown developer; that’s expected for apps installed outside Google Play.</li>
         </ol>
+        <h3 style="margin:28px 0 10px;font-size:1.08rem">Installing on Windows</h3>
+        <p class="muted">
+          The installer isn’t code-signed yet, so Windows may warn about an unknown publisher. Check the file
+          against its SHA-256 checksum before you run it.
+        </p>
       </div>
       <div>
         <ul class="rows mlc-downloads">
+          <li>
+            <div>
+              <h3>iPhone and iPad</h3>
+              <p>{MY_LITTLE_CRM_APP_STORE_VERSION}, for iOS and iPadOS 15 or later</p>
+            </div>
+            <AppStoreBadge href={MY_LITTLE_CRM_APP_STORE_URL} productName="My Little CRM" height={40} />
+          </li>
+          <li>
+            <div>
+              <h3>Mac App Store</h3>
+              <p>{MY_LITTLE_CRM_APP_STORE_VERSION}, for macOS 12 or later on Apple silicon</p>
+            </div>
+            <AppStoreBadge href={MY_LITTLE_CRM_APP_STORE_URL} productName="My Little CRM" height={40} mac />
+          </li>
           {downloads.map((d) => (
             <li>
               <div>
                 <h3>{d.platform}</h3>
-                <p>{d.note} · <a href={`${releaseBase}/${d.file}.sha256`}>SHA-256<span class="sr-only"> checksum for {d.platform}</span></a></p>
+                <p>{MY_LITTLE_CRM_VERSION}, {d.note} · <a href={`${releaseBase}/${d.file}.sha256`}>SHA-256<span class="sr-only"> checksum for {d.platform}</span></a></p>
               </div>
               <a class="go" href={`${releaseBase}/${d.file}`}>Download<span class="sr-only"> for {d.platform}</span></a>
             </li>
@@ -303,6 +352,9 @@ const breadcrumbSchema = {
         <p class="small muted" style="margin-top:18px">
           Older versions and checksums: <a href={MY_LITTLE_CRM_RELEASES_URL} target="_blank" rel="noopener">all releases on GitHub ↗</a>
         </p>
+        <h3 style="margin:28px 0 10px;font-size:1.08rem">Or install on a Mac with Homebrew</h3>
+        <pre class="terminal"><code>brew install --cask repasscloud/tap/my-little-crm</code></pre>
+        <p class="small muted"><a href="/products/homebrew/">All our Homebrew packages</a></p>
         <h3 style="margin:28px 0 10px;font-size:1.08rem">Build from source</h3>
         <pre class="terminal"><code>git clone {MY_LITTLE_CRM_GITHUB_URL}.git
 cd my-little-crm
@@ -343,10 +395,10 @@ flutter run -d macos   <span class="dim"># or ios, android, windows, linux</span
   .mlc-phone {
     justify-self: center;
     width: 100%;
-    max-width: 320px;
+    max-width: 290px;
     margin: 0;
-    padding: 10px;
-    border-radius: 34px;
+    padding: 9px;
+    border-radius: 42px;
     background: var(--ink);
     box-shadow: 0 24px 60px -24px rgb(24 20 31 / 0.45);
   }
@@ -359,7 +411,7 @@ flutter run -d macos   <span class="dim"># or ios, android, windows, linux</span
   }
 
   .mlc-phone img {
-    border-radius: 26px;
+    border-radius: 34px;
   }
 
   .checks {
@@ -400,6 +452,56 @@ flutter run -d macos   <span class="dim"># or ios, android, windows, linux</span
 
   .mlc-demo-note {
     margin-top: 18px;
+  }
+
+  .mlc-video {
+    display: block;
+    max-width: 720px;
+    margin: 0 0 56px;
+  }
+
+  .mlc-video-img {
+    position: relative;
+    display: block;
+  }
+
+  .mlc-video-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .mlc-video-img svg {
+    position: absolute;
+    right: 5%;
+    bottom: 8%;
+    width: 11%;
+    height: auto;
+  }
+
+  .mlc-video-text {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+
+  .mlc-mac {
+    margin: 0 0 48px;
+  }
+
+  .mlc-mac img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .mlc-mac figcaption {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
   }
 
   .mlc-shots {

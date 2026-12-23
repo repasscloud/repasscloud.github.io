@@ -179,12 +179,20 @@ Would delete:
       <div>
         <h2 style="margin-bottom:20px">Install</h2>
         <p class="muted">
-          Prebuilt release binaries aren't published yet, so building from source is currently the only way
-          to get <code>cursdel</code>. You need a current stable Rust toolchain.
+          On a Mac, install <code>cursdel</code> with Homebrew. Builds for macOS and Windows are also on{' '}
+          <a href={`${CURSEDELETE_GITHUB_URL}/releases`} target="_blank" rel="noopener">GitHub Releases ↗</a>, with
+          SHA-256 checksums. On Linux, build from source with a current stable Rust toolchain.
+        </p>
+        <p class="muted">
+          <a href="/products/homebrew/">All our Homebrew packages</a>.
         </p>
         <p><a class="text-link" href={CURSEDELETE_GITHUB_URL} target="_blank" rel="noopener">Source and documentation ↗</a></p>
       </div>
-      <pre class="terminal" style="align-self:center"><code>git clone {CURSEDELETE_GITHUB_URL}.git
+      <pre class="terminal" style="align-self:center"><code><span class="dim"># Mac, with Homebrew</span>
+brew install repasscloud/tap/cursdel
+
+<span class="dim"># From source</span>
+git clone {CURSEDELETE_GITHUB_URL}.git
 cd cursedelete-2
 cargo build --release -p cursdel-cli
 ./target/release/cursdel --version</code></pre>

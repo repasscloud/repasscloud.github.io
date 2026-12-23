@@ -64,7 +64,7 @@ const websiteSchema = {
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="/products/">See our products</a>
-          <a class="btn btn-quiet" href={`/publishing/${bookOne.slug}/`}>Pre-order Book 1</a>
+          <a class="btn btn-quiet" href={`/publishing/${bookOne.slug}/`}>Get Book 1</a>
         </div>
       </div>
 
@@ -107,7 +107,7 @@ Would delete: 4 files, 3 directories
                   {b.page ? <a href={`/publishing/${b.slug}/`}>{b.title}</a> : <b>{b.title}</b>}
                   <span class="vol-stage">{b.stage}</span>
                 </span>
-                <span class={`vol-when${b.status !== 'planned' ? ' is-live' : ''}`}>{b.status === 'planned' ? 'Planned' : b.statusLabel.replace('Out ', '')}</span>
+                <span class={`vol-when${b.status !== 'planned' ? ' is-live' : ''}`}>{b.status === 'planned' ? 'Planned' : b.statusLabel}</span>
               </li>
             ))}
           </ol>

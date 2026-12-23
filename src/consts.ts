@@ -56,29 +56,55 @@ export const CURSEDELETE_VERSION = 'v2.0.0';
 export const FRK_GITHUB_URL = 'https://github.com/repasscloud/flutter-release-kit';
 export const FRK_PUBDEV_URL = 'https://pub.dev/packages/flutter_release_kit';
 export const FRK_DOCS_URL = `${FRK_GITHUB_URL}/blob/main/doc/RELEASING.md`;
+export const FRK_PUBLISHING_URL = `${FRK_GITHUB_URL}/blob/main/doc/publishing.md`;
+export const FRK_RELEASES_URL = `${FRK_GITHUB_URL}/releases`;
 export const FRK_CHANGELOG_URL =
   'https://raw.githubusercontent.com/repasscloud/flutter-release-kit/refs/heads/main/CHANGELOG.md';
 export const FRK_ICON = '/img/frk-icon.png';
 export const FRK_OG_IMAGE = '/img/og-frk.png';
-// Update by hand when a new version is published to pub.dev.
-export const FRK_VERSION = 'v0.2.0';
+// Update by hand once a version is on pub.dev, GitHub Releases and the Homebrew tap.
+export const FRK_VERSION = 'v0.3.0';
 
-export const MY_LITTLE_CRM_GITHUB_URL ='https://github.com/danijeljw-RPC/my-little-crm';
+// TeleCue: free, MIT-licensed teleprompter for Mac, iPhone and iPad. The icon
+// (public/img/telecue/telecue-icon.svg) comes from the repo's res/ folder;
+// og-telecue.png and telecue-icon.png are rendered by script/generate-og-images.mjs.
+export const TELECUE_GITHUB_URL = 'https://github.com/repasscloud/telecue';
+export const TELECUE_RELEASES_URL = `${TELECUE_GITHUB_URL}/releases`;
+export const TELECUE_CHANGELOG_URL =
+  'https://raw.githubusercontent.com/repasscloud/telecue/refs/heads/main/CHANGELOG.md';
+export const TELECUE_ICON = '/img/telecue-icon.png';
+export const TELECUE_OG_IMAGE = '/img/og-telecue.png';
+// Update by hand on release. The Mac download links are built from it, so the
+// GitHub release must be published first.
+export const TELECUE_VERSION = 'v0.3.0';
+// App Store listing, one for Mac, iPhone and iPad. Empty until it's live:
+// setting it shows the badge and replaces "Coming soon" on the product page.
+export const TELECUE_APP_STORE_URL: string = '';
+
+export const MY_LITTLE_CRM_GITHUB_URL = 'https://github.com/repasscloud/my-little-crm';
 export const MY_LITTLE_CRM_RELEASES_URL = `${MY_LITTLE_CRM_GITHUB_URL}/releases`;
 export const MY_LITTLE_CRM_LICENSE_URL = `${MY_LITTLE_CRM_GITHUB_URL}/blob/main/LICENSE`;
 export const MY_LITTLE_CRM_CHANGELOG_URL =
-  'https://raw.githubusercontent.com/danijeljw-RPC/my-little-crm/refs/heads/main/CHANGELOG.md';
+  'https://raw.githubusercontent.com/repasscloud/my-little-crm/refs/heads/main/CHANGELOG.md';
 // Browser demo (Flutter web build on its own Worker). Always runs the latest
 // published version, with sample data; nothing is stored.
 export const MY_LITTLE_CRM_DEMO_URL = 'https://my-little-crm-demo.repasscloud.com';
+// One-minute tour. Linked, not embedded: YouTube's player would load third-party
+// scripts before consent.
+export const MY_LITTLE_CRM_VIDEO_URL = 'https://youtu.be/Znv-JK1Cubs';
 // Google Play store listing (Android).
 export const MY_LITTLE_CRM_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.repasscloud.mylittlecrm';
+// App Store listing: one for iPhone, iPad and Mac (universal purchase). No country
+// in the URL, so Apple opens the visitor's own store.
+export const MY_LITTLE_CRM_APP_STORE_URL = 'https://apps.apple.com/app/my-little-crm/id6848443858';
 export const MY_LITTLE_CRM_ICON = '/img/my-little-crm-icon.png';
 export const MY_LITTLE_CRM_OG_IMAGE = '/img/og-my-little-crm.png';
 
 // Update by hand on release, with the matching download file names on
 // /products/my-little-crm/ (they follow my-little-crm-<version>-<platform>).
-export const MY_LITTLE_CRM_VERSION = 'v1.1.0';
+// This is the latest GitHub release; the App Store can be ahead of it.
+export const MY_LITTLE_CRM_VERSION = 'v1.2.0';
+export const MY_LITTLE_CRM_APP_STORE_VERSION = 'v1.2.0';
 
 // Health Journal: free, offline medication and symptom journal (Android first,
 // iOS later). Source repo is public but proprietary-licensed, so the site does
