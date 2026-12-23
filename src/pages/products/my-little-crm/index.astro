@@ -2,8 +2,11 @@
 import { Image } from 'astro:assets';
 import Layout from '../../../layouts/Layout.astro';
 import ReleaseNotesSummary from '../../../components/ReleaseNotesSummary.astro';
+import AppStoreBadge from '../../../components/AppStoreBadge.astro';
 import GooglePlayBadge from '../../../components/GooglePlayBadge.astro';
 import {
+  MY_LITTLE_CRM_APP_STORE_URL,
+  MY_LITTLE_CRM_APP_STORE_VERSION,
   MY_LITTLE_CRM_DEMO_URL,
   MY_LITTLE_CRM_GITHUB_URL,
   MY_LITTLE_CRM_ICON,
@@ -33,11 +36,11 @@ const demoHost = new URL(MY_LITTLE_CRM_DEMO_URL).host;
 
 const platforms = [
   { name: 'Web', status: 'Live demo', detail: `Runs in your browser at ${demoHost} with sample data. Always the latest published version; nothing you enter is saved.` },
-  { name: 'Android', status: 'Release build', detail: 'APK attached to each GitHub release. Automatic cloud backup and device-transfer extraction of app data are turned off.' },
-  { name: 'macOS', status: 'Release build', detail: 'Zipped app bundle attached to each GitHub release. Integration-tested in CI.' },
+  { name: 'iPhone and iPad', status: 'App Store', detail: 'Needs iOS or iPadOS 15 or later.' },
+  { name: 'Android', status: 'Google Play', detail: 'Also an APK attached to each GitHub release. Automatic cloud backup and device-transfer extraction of app data are turned off.' },
+  { name: 'macOS', status: 'Mac App Store', detail: 'Needs macOS 12 or later and a Mac with Apple silicon. Also a zipped app bundle attached to each GitHub release.' },
   { name: 'Windows', status: 'Release build', detail: 'Zipped x64 build attached to each GitHub release.' },
   { name: 'Linux', status: 'Build from source', detail: 'Desktop GTK build. Integration-tested in CI; no release build yet.' },
-  { name: 'iOS', status: 'Build from source', detail: 'Builds with Xcode on macOS; no release build yet.' },
 ];
 
 const features = [
@@ -56,13 +59,14 @@ const softwareSchema = {
   '@type': 'SoftwareApplication',
   name: 'My Little CRM',
   applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Android, macOS, Windows',
-  softwareVersion: versionNumber,
+  operatingSystem: 'iOS, iPadOS, macOS, Android, Windows',
+  softwareVersion: MY_LITTLE_CRM_APP_STORE_VERSION.replace(/^v/, ''),
+  isAccessibleForFree: true,
   description:
     'My Little CRM is a private, offline-first ledger of your personal communications: who you spoke with, what was said, and what they promised. No account and no network connection needed.',
   url: 'https://repasscloud.com/products/my-little-crm/',
   image: new URL(MY_LITTLE_CRM_ICON, 'https://repasscloud.com').href,
-  downloadUrl: MY_LITTLE_CRM_RELEASES_URL,
+  downloadUrl: [MY_LITTLE_CRM_APP_STORE_URL, MY_LITTLE_CRM_PLAY_URL, MY_LITTLE_CRM_RELEASES_URL],
   releaseNotes: 'https://repasscloud.com/products/my-little-crm/release-notes/',
   license: 'https://opensource.org/license/mit',
   author: {
@@ -111,14 +115,15 @@ const breadcrumbSchema = {
           connection, and your records stay on your device.
         </p>
         <div class="actions">
-          <a href="#download" class="btn btn-primary">Download {MY_LITTLE_CRM_VERSION}</a>
+          <a href="#download" class="btn btn-primary">Download</a>
           <a href={MY_LITTLE_CRM_DEMO_URL} class="btn btn-quiet" target="_blank" rel="noopener">Try the demo ↗</a>
           <a href={MY_LITTLE_CRM_GITHUB_URL} class="btn btn-quiet" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <AppStoreBadge href={MY_LITTLE_CRM_APP_STORE_URL} productName="My Little CRM" />
           <GooglePlayBadge href={MY_LITTLE_CRM_PLAY_URL} productName="My Little CRM" />
         </div>
         <dl class="facts">
-          <div><dt>Version</dt><dd>{MY_LITTLE_CRM_VERSION}</dd></div>
-          <div><dt>Platforms</dt><dd>Android, macOS, Windows, plus a web demo</dd></div>
+          <div><dt>Version</dt><dd>{MY_LITTLE_CRM_APP_STORE_VERSION} on the App Store</dd></div>
+          <div><dt>Platforms</dt><dd>iPhone, iPad, Mac, Android and Windows, plus a web demo</dd></div>
           <div><dt>Price</dt><dd>Free, MIT licence</dd></div>
           <div><dt>Changes</dt><dd><a href="/products/my-little-crm/release-notes/">Release notes</a></dd></div>
         </dl>
@@ -239,8 +244,12 @@ const breadcrumbSchema = {
           Keep them somewhere you trust. If you save one to a cloud folder, that provider holds a copy.
         </p>
         <p class="muted">
-          Not included yet: an app PIN or biometrics, encrypted backup and restore, notifications, calendar
-          export, attachments and cloud sync. App-level database encryption is planned for a later security
+          File attachments, follow-up reminders, and backup and restore are new in{' '}
+          {MY_LITTLE_CRM_APP_STORE_VERSION}, which is on the App Store now. Other downloads may be an earlier
+          version without them.
+        </p>
+        <p class="muted">
+          Not included yet: an app PIN or biometrics, encrypted backups, calendar export and cloud sync. App-level database encryption is planned for a later security
           release; until then your device’s own security protects the local database.
         </p>
         <p class="muted">
@@ -252,7 +261,7 @@ const breadcrumbSchema = {
 
   <section class="section">
     <div class="wrap">
-      <div class="sec-head"><h2>Platform support</h2><p>One Flutter codebase, with release builds published for three platforms so far and a web demo.</p></div>
+      <div class="sec-head"><h2>Platform support</h2><p>One Flutter codebase, on the App Store, Google Play and Windows, with a web demo.</p></div>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr><th scope="col">Platform</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
@@ -271,8 +280,12 @@ const breadcrumbSchema = {
       <div>
         <h2 style="margin-bottom:20px">Download</h2>
         <p class="muted">
-          {MY_LITTLE_CRM_VERSION} builds are published on GitHub, each with a SHA-256 checksum file. My Little
-          CRM is free and open source under the{' '}
+          One App Store listing covers iPhone, iPad and Mac: open it on the device you want the app on. The
+          Android, Mac and Windows files here are {MY_LITTLE_CRM_VERSION} from GitHub, each with a SHA-256
+          checksum file.
+        </p>
+        <p class="muted">
+          My Little CRM is free and open source under the{' '}
           <a href={MY_LITTLE_CRM_LICENSE_URL} target="_blank" rel="noopener">MIT licence ↗</a>. Use of the app is
           also covered by the <a href="/legal/my-little-crm-terms/">My Little CRM terms of service</a> and{' '}
           <a href="/legal/my-little-crm-privacy/">privacy policy</a>.
@@ -290,11 +303,25 @@ const breadcrumbSchema = {
       </div>
       <div>
         <ul class="rows mlc-downloads">
+          <li>
+            <div>
+              <h3>iPhone and iPad</h3>
+              <p>{MY_LITTLE_CRM_APP_STORE_VERSION}, for iOS and iPadOS 15 or later</p>
+            </div>
+            <a class="go" href={MY_LITTLE_CRM_APP_STORE_URL} target="_blank" rel="noopener">App Store<span class="sr-only"> for iPhone and iPad</span> ↗</a>
+          </li>
+          <li>
+            <div>
+              <h3>Mac App Store</h3>
+              <p>{MY_LITTLE_CRM_APP_STORE_VERSION}, for macOS 12 or later on Apple silicon</p>
+            </div>
+            <a class="go" href={MY_LITTLE_CRM_APP_STORE_URL} target="_blank" rel="noopener">App Store<span class="sr-only"> for Mac</span> ↗</a>
+          </li>
           {downloads.map((d) => (
             <li>
               <div>
                 <h3>{d.platform}</h3>
-                <p>{d.note} · <a href={`${releaseBase}/${d.file}.sha256`}>SHA-256<span class="sr-only"> checksum for {d.platform}</span></a></p>
+                <p>{MY_LITTLE_CRM_VERSION}, {d.note} · <a href={`${releaseBase}/${d.file}.sha256`}>SHA-256<span class="sr-only"> checksum for {d.platform}</span></a></p>
               </div>
               <a class="go" href={`${releaseBase}/${d.file}`}>Download<span class="sr-only"> for {d.platform}</span></a>
             </li>

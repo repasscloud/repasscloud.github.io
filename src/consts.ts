@@ -89,12 +89,17 @@ export const MY_LITTLE_CRM_CHANGELOG_URL =
 export const MY_LITTLE_CRM_DEMO_URL = 'https://my-little-crm-demo.repasscloud.com';
 // Google Play store listing (Android).
 export const MY_LITTLE_CRM_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.repasscloud.mylittlecrm';
+// App Store listing: one for iPhone, iPad and Mac (universal purchase). No country
+// in the URL, so Apple opens the visitor's own store.
+export const MY_LITTLE_CRM_APP_STORE_URL = 'https://apps.apple.com/app/my-little-crm/id6848443858';
 export const MY_LITTLE_CRM_ICON = '/img/my-little-crm-icon.png';
 export const MY_LITTLE_CRM_OG_IMAGE = '/img/og-my-little-crm.png';
 
 // Update by hand on release, with the matching download file names on
 // /products/my-little-crm/ (they follow my-little-crm-<version>-<platform>).
-export const MY_LITTLE_CRM_VERSION = 'v1.1.0';
+// This is the latest GitHub release; the App Store can be ahead of it.
+export const MY_LITTLE_CRM_VERSION = 'v1.1.1';
+export const MY_LITTLE_CRM_APP_STORE_VERSION = 'v1.2.0';
 
 // Health Journal: free, offline medication and symptom journal (Android first,
 // iOS later). Source repo is public but proprietary-licensed, so the site does
