@@ -15,12 +15,14 @@ import {
   MY_LITTLE_CRM_PLAY_URL,
   MY_LITTLE_CRM_RELEASES_URL,
   MY_LITTLE_CRM_VERSION,
+  MY_LITTLE_CRM_VIDEO_URL,
 } from '../../../consts';
 import { products } from '../../../data/products';
 import shotInteractions from '../../../assets/products/my-little-crm/iphone-1-interactions.webp';
 import shotAdd from '../../../assets/products/my-little-crm/iphone-2-add-interaction.webp';
 import shotFollowUps from '../../../assets/products/my-little-crm/iphone-3-follow-ups.webp';
 import shotHistory from '../../../assets/products/my-little-crm/iphone-5-party-history.webp';
+import videoThumb from '../../../assets/products/my-little-crm/video-thumbnail.webp';
 import shotMac from '../../../assets/products/my-little-crm/mac-1-interactions.webp';
 
 const product = products.find((p) => p.slug === 'my-little-crm')!;
@@ -184,6 +186,13 @@ const breadcrumbSchema = {
         <h2>A look inside</h2>
         <p>Version 1.2.0 on a Mac and an iPhone, shown with fictional sample data.</p>
       </div>
+      <a class="mlc-video" href={MY_LITTLE_CRM_VIDEO_URL} target="_blank" rel="noopener">
+        <span class="mlc-video-img">
+          <Image src={videoThumb} alt="My Little CRM: your private record of every conversation that matters." widths={[480, 800, 1280]} sizes="(max-width: 900px) 94vw, 720px" />
+          <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#18141F" /><path d="M29 23v26l21-13z" fill="#fff" /></svg>
+        </span>
+        <span class="mlc-video-text">Watch the one-minute tour on YouTube ↗</span>
+      </a>
       <figure class="mlc-mac">
         <Image src={shotMac} alt="My Little CRM on a Mac: the interactions list beside the full history of the selected company." widths={[640, 1200, 2400]} sizes="(max-width: 1200px) 94vw, 1120px" />
         <figcaption>On a Mac, with the list and history side by side</figcaption>
@@ -443,6 +452,38 @@ flutter run -d macos   <span class="dim"># or ios, android, windows, linux</span
 
   .mlc-demo-note {
     margin-top: 18px;
+  }
+
+  .mlc-video {
+    display: block;
+    max-width: 720px;
+    margin: 0 0 56px;
+  }
+
+  .mlc-video-img {
+    position: relative;
+    display: block;
+  }
+
+  .mlc-video-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .mlc-video-img svg {
+    position: absolute;
+    right: 5%;
+    bottom: 8%;
+    width: 11%;
+    height: auto;
+  }
+
+  .mlc-video-text {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 600;
   }
 
   .mlc-mac {

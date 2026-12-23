@@ -89,6 +89,9 @@ export const MY_LITTLE_CRM_CHANGELOG_URL =
 // Browser demo (Flutter web build on its own Worker). Always runs the latest
 // published version, with sample data; nothing is stored.
 export const MY_LITTLE_CRM_DEMO_URL = 'https://my-little-crm-demo.repasscloud.com';
+// One-minute tour. Linked, not embedded: YouTube's player would load third-party
+// scripts before consent.
+export const MY_LITTLE_CRM_VIDEO_URL = 'https://youtu.be/Znv-JK1Cubs';
 // Google Play store listing (Android).
 export const MY_LITTLE_CRM_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.repasscloud.mylittlecrm';
 // App Store listing: one for iPhone, iPad and Mac (universal purchase). No country

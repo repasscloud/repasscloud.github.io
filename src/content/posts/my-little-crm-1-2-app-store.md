@@ -80,6 +80,6 @@ If you ever need to make a formal complaint, you can export the full history wit
 
 Stores review each update on their own schedule, so an update can reach one before another.
 
-Want to look around first? The [web demo ↗](https://my-little-crm-demo.repasscloud.com) runs in your browser with made-up sample data, and nothing you type is saved.
+Want to look around first? Watch the [one-minute tour on YouTube ↗](https://youtu.be/Znv-JK1Cubs), or try it yourself: the [web demo ↗](https://my-little-crm-demo.repasscloud.com) runs in your browser with made-up sample data, and nothing you type is saved.
 
 My Little CRM is open source under the MIT licence. You can read more on the [product page](/products/my-little-crm/), check every change in the [release notes](/products/my-little-crm/release-notes/), or read the code [on GitHub ↗](https://github.com/repasscloud/my-little-crm).
