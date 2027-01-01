@@ -45,7 +45,7 @@ Prefer small, reviewable updates. Do not reintroduce a services-first/engagement
 
 ### Site configuration
 
-- `package.json`: Node `>=22.12.0`. Scripts: `dev`, `build`, `preview`, `check` (astro check), `check:seo` (see SEO), `brand`.
+- `package.json`: Node `>=22.23.4`. Scripts: `dev`, `build`, `preview`, `check` (astro check), `check:seo` (see SEO), `brand`.
 - `astro.config.mjs`: `site` is `https://repasscloud.com`; MDX and sitemap integrations; Schibsted Grotesk via `fontProviders.google()`; ignores `themes/**` for Vite watching (circular symlink in the old Hugo theme).
 - `src/consts.ts`: site title (`SITE_TITLE`), homepage title (`HOME_TITLE`, kept 50-60 chars), description, company legal name/ABN, contact email, product/social URLs, OG image paths, brand paths, GTM/GA IDs.
   - `CURSEDELETE_STRIPE_LINKS` holds one Stripe-hosted purchase link per edition. These are Stripe **test-mode** links (`buy.stripe.com/test_...`); swap for live-mode links before real launch. Never fabricate a purchase URL.
@@ -183,7 +183,7 @@ Images have useful `alt` (decorative images `alt=""`); buttons have accessible n
 
 1. `deploy.sh` still builds with Hugo; legacy.
 2. Legacy Hugo folders remain. Clean up only after confirming nothing under `static/` is still needed.
-3. CI uses Node 25 while `package.json` allows `>=22.12.0`.
+3. CI uses Node 25 while `package.json` allows `>=22.23.4`.
 4. `CURSEDELETE_STRIPE_LINKS` are Stripe test-mode Payment Links that issue no licence. They're to be replaced by on-site licensing (Stripe Checkout, webhook, D1, signed `software-license-v1` envelopes, CLI activation API) per `docs/CURSEDELETE-LICENSING-PLAN.md`. Not built yet; read that plan before touching purchase or licensing code.
 5. Footer reads "Made in Adelaide and Sydney with ♥" by the owner's request; the company is registered in NSW and its business address is in Findon SA.
 6. Author photo lives at `src/assets/author/author.jpg` (used by `AuthorBio.astro` and `Person` schema). Replace the file, keep the name, rebuild. Always use the author name "Danijel-James Wynyard-McClay".

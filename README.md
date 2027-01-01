@@ -14,7 +14,7 @@ This repository is now Astro-only (Hugo has been removed).
 
 ## Requirements
 
-- Node.js 22.12+ (see `package.json` engines)
+- Node.js 22.23.4+ (see `package.json` engines)
 - npm
 
 ## Local Development
