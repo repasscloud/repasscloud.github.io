@@ -6,7 +6,7 @@ seoTitle: "Terms of Service | RePass Cloud Pty Ltd"
 ---
 
 **Effective:** 24 September 2026  
-**Last updated:** 24 September 2026
+**Last updated:** 1 January 2027
 
 ## 1. About these Terms
 
@@ -43,6 +43,8 @@ A more specific term prevails over these general Terms only to the extent of a g
 Cinturon360 application/customer terms and other enterprise agreements remain separate where they are presented or agreed.
 
 Aethon Jobs application terms may also contain product-specific rules for candidate, employer, recruiter, verification, application and hiring workflows.
+
+The [Ready To Go Travel Terms of Use and Refunds](https://readytogotravel.co/terms/) supplement these Terms for travel bookings and mobile connectivity.
 
 ## 3. Changes to these Terms
 
