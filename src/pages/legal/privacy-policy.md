@@ -6,7 +6,7 @@ seoTitle: "Privacy Policy | RePass Cloud Pty Ltd"
 ---
 
 **Effective:** 24 September 2026  
-**Last updated:** 24 September 2026
+**Last updated:** 1 January 2027
 
 ## 1. Who we are
 
@@ -24,6 +24,8 @@ Corporate details:
 Services that may link to this policy include RePass Cloud's corporate website, How-To-Use-AI.com, Aethon Jobs, Cinturon360, software utilities, publications and other tools we develop or operate.
 
 Some products have a separate privacy notice because they handle information in a way that is materially different from a normal public website. A product-specific privacy notice supplements this policy and prevails for that product to the extent of a genuine inconsistency.
+
+For travel bookings, launch updates and mobile connectivity, see the [Ready To Go Travel Privacy Policy](https://readytogotravel.co/privacy/).
 
 ## 2. Our privacy approach
 

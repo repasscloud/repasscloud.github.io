@@ -6,7 +6,7 @@ seoTitle: "Refund Policy | RePass Cloud Pty Ltd"
 ---
 
 **Effective:** 24 September 2026  
-**Last updated:** 24 September 2026
+**Last updated:** 1 January 2027
 
 ## 1. Scope
 
@@ -23,6 +23,8 @@ It may apply to:
 - other directly purchased Services.
 
 Purchases made through a third-party retailer, app store, marketplace or distributor are generally refunded through that provider's process, subject to any legal responsibility that remains with RePass Cloud.
+
+For Ready To Go Travel, see [travel cancellations and refunds](https://readytogotravel.co/terms/#travel-refunds) and [eSIM refund conditions](https://readytogotravel.co/terms/#esim-refunds). These product-specific conditions supplement this policy and preserve your statutory rights.
 
 ## 2. Consumer rights come first
 
